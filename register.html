@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CS Dream - Register</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #3d3d3d 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background: linear-gradient(135deg, rgba(26, 26, 26, 0.95) 0%, rgba(45, 45, 45, 0.95) 100%);
+      border-radius: 20px;
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      box-shadow: 0 0 50px rgba(212, 175, 55, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+      width: 100%;
+      max-width: 1000px;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sign-in-section {
+      flex: 1;
+      padding: 50px 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-right: 2px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .sign-up-card {
+      flex: 1;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(240, 213, 126, 0.1) 100%);
+      padding: 50px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-width: 350px;
+      max-height: 350px;
+    }
+
+    .logo-container::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent 30%, rgba(212, 175, 55, 0.4) 50%, transparent 70%);
+      animation: goldShimmerLogo 3s infinite;
+      pointer-events: none;
+    }
+
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.5)) brightness(1.1);
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo-img:hover {
+      filter: drop-shadow(0 0 40px rgba(212, 175, 55, 0.8)) brightness(1.2);
+      transform: scale(1.05);
+    }
+
+    .card-title {
+      color: #d4af37;
+      font-size: 32px;
+      font-weight: 600;
+      margin-bottom: 25px;
+      text-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+    }
+
+    .card-description {
+      color: rgba(212, 175, 55, 0.8);
+      font-size: 15px;
+      margin-bottom: 35px;
+      line-height: 1.6;
+      max-width: 280px;
+    }
+
+    .sign-up-btn {
+      background: transparent;
+      color: #d4af37;
+      border: 2px solid #d4af37;
+      padding: 12px 40px;
+      border-radius: 25px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .sign-up-btn:hover {
+      background: rgba(212, 175, 55, 0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(212, 175, 55, 0.5);
+    }
+
+    .sign-up-btn:active {
+      transform: translateY(0);
+    }
+
+    form {
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      text-align: center;
+    }
+
+    h1 {
+      color: #d4af37;
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      text-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+      animation: goldGlow 2s ease-in-out infinite;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      border: 2px solid #d4af37;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      color: #d4af37;
+      transition: all 0.3s ease;
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .social-icon:hover {
+      background: rgba(212, 175, 55, 0.25);
+      transform: scale(1.1);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+    }
+
+    .email-text {
+      color: rgba(212, 175, 55, 0.7);
+      font-size: 13px;
+      margin: 15px 0 20px 0;
+      display: block;
+    }
+
+    input {
+      background: rgba(212, 175, 55, 0.1);
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      padding: 14px 16px;
+      margin: 8px 0;
+      width: 100%;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      outline: none;
+      background: rgba(212, 175, 55, 0.15);
+      border-color: #d4af37;
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+    }
+
+    input::placeholder {
+      color: rgba(212, 175, 55, 0.5);
+    }
+
+    .register-btn {
+      background: linear-gradient(135deg, #d4af37 0%, #f0d57e 100%);
+      color: #1a1a1a;
+      border: none;
+      padding: 12px 50px;
+      border-radius: 25px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .register-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      animation: goldShimmer 2s infinite;
+    }
+
+    .register-btn:hover {
+      background: linear-gradient(135deg, #f0d57e 0%, #ffd700 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(212, 175, 55, 0.7);
+    }
+
+    .register-btn:active {
+      transform: translateY(0);
+    }
+
+    .form-switch {
+      margin-top: 15px;
+      font-size: 13px;
+      color: rgba(212, 175, 55, 0.6);
+    }
+
+    .field-wrapper {
+      position: relative;
+      width: 100%;
+      margin: 8px 0;
+    }
+
+    .field-error {
+      font-size: 12px;
+      color: #ff6b6b;
+      margin-top: 4px;
+      text-align: left;
+      display: none;
+      min-height: 16px;
+    }
+
+    .field-error.show {
+      display: block;
+    }
+
+    .input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: #d4af37;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 8px;
+    }
+
+    input.error {
+      border-color: #ff6b6b !important;
+      background: rgba(255, 107, 107, 0.08) !important;
+    }
+
+    input.success {
+      border-color: #2ee07a !important;
+    }
+
+    .error-message {
+      color: #ff6b6b;
+      font-size: 13px;
+      margin-top: 10px;
+      text-align: center;
+      display: none;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    .success-message {
+      color: #2ee07a;
+      font-size: 13px;
+      margin-top: 10px;
+      text-align: center;
+      display: none;
+    }
+
+    .success-message.show {
+      display: block;
+    }
+
+    .register-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .sign-in-link {
+      color: #d4af37;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .sign-in-link:hover {
+      color: #f0d57e;
+      text-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+      text-decoration: underline;
+    }
+
+    .terms-container {
+      display: flex;
+      align-items: center;
+      margin: 16px 0;
+      gap: 8px;
+      font-size: 13px;
+      color: rgba(212, 175, 55, 0.8);
+    }
+
+    .terms-container input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .terms-error {
+      color: #ff6b6b;
+      font-size: 12px;
+      display: none;
+      margin-top: 4px;
+    }
+
+    .terms-error.show {
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        max-width: 100%;
+        flex-direction: column;
+      }
+
+      .sign-in-section {
+        border-right: none;
+        border-bottom: 2px solid rgba(212, 175, 55, 0.2);
+        padding: 30px 20px;
+      }
+
+      .sign-up-card {
+        padding: 30px 20px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .card-title {
+        font-size: 24px;
+      }
+    }
+
+    @keyframes goldGlow {
+      0%, 100% {
+        text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+      }
+      50% {
+        text-shadow: 0 0 30px rgba(212, 175, 55, 0.8);
+      }
+    }
+
+    @keyframes goldShimmer {
+      0% {
+        left: -100%;
+      }
+      100% {
+        left: 100%;
+      }
+    }
+
+    @keyframes goldShimmerLogo {
+      0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+      100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="sign-in-section">
+    <form id="signupForm" class="sign-up-form" onsubmit="event.preventDefault(); signup()">
+      <h1>Create Account</h1>
+
+      <div class="social-icons">
+        <a href="#" class="social-icon"><i class="fab fa-google"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+      </div>
+
+      <span class="email-text">or use your email for registration</span>
+      
+      <div class="field-wrapper">
+        <input type="text" id="signupUsername" placeholder="Username" minlength="3" required />
+        <div class="field-error" id="signupUsernameError"></div>
+      </div>
+
+      <div class="field-wrapper">
+        <input type="text" id="signupName" placeholder="Full Name" required />
+        <div class="field-error" id="signupNameError"></div>
+      </div>
+
+      <div class="field-wrapper">
+        <input type="email" id="signupEmail" placeholder="Email" required />
+        <div class="field-error" id="signupEmailError"></div>
+      </div>
+
+      <div class="field-wrapper">
+        <div class="input-group">
+          <input type="password" id="signupPassword" placeholder="Password" minlength="6" required />
+          <button type="button" class="password-toggle" onclick="togglePasswordVisibility('signupPassword', this)">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+        <div class="field-error" id="signupPasswordError"></div>
+      </div>
+
+      <div class="terms-container">
+        <input type="checkbox" id="termsCheckbox" required />
+        <label for="termsCheckbox">I agree to the Terms and Conditions</label>
+      </div>
+      <div class="terms-error" id="termsError"></div>
+
+      <div id="signupMessage"></div>
+      <button type="submit" class="register-btn" id="signupBtn">REGISTER</button>
+      <p class="form-switch"><span>Already have an account?</span> <a href="login.html" class="sign-in-link">Sign In</a></p>
+    </form>
+
+    <form id="loginForm" class="sign-up-form" onsubmit="event.preventDefault(); login()" style="display:none">
+      <h1>Login</h1>
+
+      <div class="social-icons">
+        <a href="#" class="social-icon"><i class="fab fa-google"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+      </div>
+
+      <span class="email-text">or use your email account</span>
+      
+      <div class="field-wrapper">
+        <input type="text" id="loginUsername" placeholder="Email or Username" required />
+        <div class="field-error" id="loginUsernameError"></div>
+      </div>
+
+      <div class="field-wrapper">
+        <div class="input-group">
+          <input type="password" id="loginPassword" placeholder="Password" required />
+          <button type="button" class="password-toggle" onclick="togglePasswordVisibility('loginPassword', this)">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+        <div class="field-error" id="loginPasswordError"></div>
+      </div>
+
+      <div id="loginMessage"></div>
+      <button type="submit" class="register-btn">LOGIN</button>
+      <p class="form-switch"><span>Don't have an account?</span> <a href="#" class="sign-in-link" onclick="showForm('signupForm'); return false;">Create one</a></p>
+    </form>
+
+    <form id="forgotForm" class="sign-up-form" onsubmit="event.preventDefault(); requestReset()" style="display:none">
+      <h1>Forgot Password</h1>
+
+      <span class="email-text">Enter your account email</span>
+      
+      <div class="field-wrapper">
+        <input type="email" id="forgotEmail" placeholder="you@example.com" required />
+        <div class="field-error" id="forgotEmailError"></div>
+      </div>
+
+      <div id="forgotMessage"></div>
+      <button type="submit" class="register-btn">SEND RESET CODE</button>
+      <p class="form-switch"><a href="#" class="sign-in-link" onclick="showForm('signupForm'); return false;">Back to Register</a></p>
+    </form>
+
+    <form id="resetForm" class="sign-up-form" onsubmit="event.preventDefault(); resetPassword()" style="display:none">
+      <h1>Reset Password</h1>
+
+      <span class="email-text">Enter your reset details</span>
+      
+      <div class="field-wrapper">
+        <input type="email" id="resetEmail" placeholder="Your email" required />
+        <div class="field-error" id="resetEmailError"></div>
+      </div>
+
+      <div class="field-wrapper">
+        <input type="text" id="resetCode" placeholder="6-digit code" required />
+        <div class="field-error" id="resetCodeError"></div>
+      </div>
+
+      <div class="field-wrapper">
+        <div class="input-group">
+          <input type="password" id="newPassword" placeholder="New password" minlength="6" required />
+          <button type="button" class="password-toggle" onclick="togglePasswordVisibility('newPassword', this)">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+        <div class="field-error" id="newPasswordError"></div>
+      </div>
+
+      <div id="resetMessage"></div>
+      <button type="submit" class="register-btn">RESET PASSWORD</button>
+      <p class="form-switch"><a href="#" class="sign-in-link" onclick="showForm('signupForm'); return false;">Back to Register</a></p>
+    </form>
+  </div>
+
+  <div class="sign-up-card">
+    <div class="logo-container">
+      <img src="images/logo.png" alt="CS Dream Logo" class="logo-img" />
+    </div>
+  </div>
+</div>
+
+  <script>
+    const SESSION_KEY = 'cs_session';
+    const USERS_KEY = 'cs_users';
+    const THEME_KEY = 'cs_theme';
+
+    function showForm(id){
+      ['signupForm','loginForm','forgotForm','resetForm'].forEach(x=>{
+        const el = document.getElementById(x);
+        if(el) el.style.display = (x === id) ? 'block' : 'none';
+      });
+      ['signupMessage','loginMessage','forgotMessage','resetMessage'].forEach(m=>{
+        const el = document.getElementById(m);
+        if(el){ el.innerText=''; el.className=''; }
+      });
+    }
+
+    function readUsers(){ try{ return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); }catch(e){ return []; } }
+    function saveUsers(u){ localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+    function saveSession(obj){
+      const expiry = Date.now() + (30 * 24 * 60 * 60 * 1000);
+      const payload = { ...obj, expires: expiry };
+      localStorage.setItem(SESSION_KEY, JSON.stringify(payload));
+    }
+    function readSession(){
+      try{
+        const s = JSON.parse(localStorage.getItem(SESSION_KEY));
+        if(!s) return null;
+        if(Date.now() > s.expires){ localStorage.removeItem(SESSION_KEY); return null; }
+        return s;
+      }catch(e){ return null; }
+    }
+    function clearSession(){ localStorage.removeItem(SESSION_KEY); }
+    
+    async function hashPassword(pw){
+      if(window.crypto && crypto.subtle && crypto.subtle.digest){
+        const enc = new TextEncoder();
+        const data = enc.encode(pw);
+        const hash = await crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,'0')).join('');
+      } else {
+        return 'plain:'+pw;
+      }
+    }
+    
+    function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.innerHTML = '<i class="fas fa-eye-slash"></i>';
+      } else {
+        input.type = 'password';
+        btn.innerHTML = '<i class="fas fa-eye"></i>';
+      }
+    }
+
+    function showFieldError(fieldId, message) {
+      const field = document.getElementById(fieldId);
+      const errorEl = document.getElementById(fieldId + 'Error');
+      if(field) {
+        field.classList.add('error');
+        field.classList.remove('success');
+      }
+      if(errorEl) {
+        errorEl.textContent = message;
+        errorEl.classList.add('show');
+      }
+    }
+
+    function showFieldSuccess(fieldId) {
+      const field = document.getElementById(fieldId);
+      const errorEl = document.getElementById(fieldId + 'Error');
+      if(field) {
+        field.classList.add('success');
+        field.classList.remove('error');
+      }
+      if(errorEl) errorEl.classList.remove('show');
+    }
+
+    async function signup(){
+      const u = document.getElementById('signupUsername').value.trim();
+      const name = document.getElementById('signupName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+      const pw = document.getElementById('signupPassword').value;
+      const termsCheckbox = document.getElementById('termsCheckbox').checked;
+      const msg = document.getElementById('signupMessage');
+      const termsError = document.getElementById('termsError');
+      
+      if(u.length < 3){ msg.innerText='Username too short'; msg.style.color='#ff6b6b'; return; }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ msg.innerText='Invalid email'; msg.style.color='#ff6b6b'; return; }
+      if(pw.length < 6){ msg.innerText='Password must be 6+ chars'; msg.style.color='#ff6b6b'; return; }
+      if(!termsCheckbox){ termsError.innerText='You must agree to the terms'; termsError.classList.add('show'); return; }
+      
+      const users = readUsers();
+      if(users.some(x=> x.username.toLowerCase()===u.toLowerCase())){ msg.innerText='Username taken'; msg.style.color='#ff6b6b'; return; }
+      if(users.some(x=> x.email === email)){ msg.innerText='Email already used'; msg.style.color='#ff6b6b'; return; }
+      
+      const hashed = await hashPassword(pw);
+      const newUser = { id: Date.now(), username: u, fullname: name, email, password: hashed, created_at: new Date().toISOString() };
+      users.push(newUser);
+      saveUsers(users);
+      msg.innerText='Account created — redirecting to login...';
+      msg.style.color='#2ee07a';
+      try{ localStorage.setItem('cs_prefill', newUser.username); }catch(e){}
+      setTimeout(()=> { location.href = 'login.html'; }, 800);
+    }
+
+    async function login(){
+      const idOrEmail = document.getElementById('loginUsername').value.trim().toLowerCase();
+      const pw = document.getElementById('loginPassword').value;
+      const msg = document.getElementById('loginMessage');
+      
+      if(!idOrEmail || !pw){ msg.innerText='Fill all fields'; msg.style.color='#ff6b6b'; return; }
+      
+      const users = readUsers();
+      const user = users.find(u => u.username.toLowerCase() === idOrEmail || u.email === idOrEmail);
+      
+      if(!user){ msg.innerText='User not found'; msg.style.color='#ff6b6b'; return; }
+      
+      const hashed = await hashPassword(pw);
+      if(hashed === user.password){
+        msg.innerText = 'Login successful — redirecting...';
+        msg.style.color='#2ee07a';
+        saveSession({ userId: user.id, username: user.username });
+        setTimeout(()=> { location.href = 'home.html'; }, 700);
+      } else {
+        msg.innerText='Incorrect password'; msg.style.color='#ff6b6b';
+      }
+    }
+
+    function generateCode(){ return String(Math.floor(100000 + Math.random()*900000)); }
+    function simulateSendCode(email, code){ localStorage.setItem('reset_'+email, JSON.stringify({ code, expires: Date.now() + 15*60*1000 })); return code; }
+    
+    function requestReset(){
+      const email = document.getElementById('forgotEmail').value.trim().toLowerCase();
+      const msg = document.getElementById('forgotMessage');
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ msg.innerText='Invalid email'; msg.style.color='#ff6b6b'; return; }
+      const users = readUsers();
+      const user = users.find(u => u.email === email);
+      if(!user){ msg.innerText='No account with that email'; msg.style.color='#ff6b6b'; return; }
+      const code = generateCode();
+      simulateSendCode(email, code);
+      msg.innerHTML = 'Reset code sent (simulated). Code: <strong style="color:#d4af37">'+code+'</strong>';
+      msg.style.color='#2ee07a';
+      showForm('resetForm');
+      document.getElementById('resetEmail').value = email;
+    }
+    
+    async function resetPassword(){
+      const email = document.getElementById('resetEmail').value.trim().toLowerCase();
+      const code = document.getElementById('resetCode').value.trim();
+      const newPass = document.getElementById('newPassword').value;
+      const msg = document.getElementById('resetMessage');
+      if(!email || !code || newPass.length < 6){ msg.innerText='Complete fields correctly'; msg.style.color='#ff6b6b'; return; }
+      const raw = localStorage.getItem('reset_'+email);
+      if(!raw){ msg.innerText='No reset request found'; msg.style.color='#ff6b6b'; return; }
+      const obj = JSON.parse(raw);
+      if(Date.now() > obj.expires){ msg.innerText='Reset code expired'; msg.style.color='#ff6b6b'; return; }
+      if(obj.code !== code){ msg.innerText='Reset code incorrect'; msg.style.color='#ff6b6b'; return; }
+      const users = readUsers(); const idx = users.findIndex(u=>u.email===email);
+      if(idx === -1){ msg.innerText='User not found'; msg.style.color='#ff6b6b'; return; }
+      users[idx].password = await hashPassword(newPass);
+      saveUsers(users);
+      localStorage.removeItem('reset_'+email);
+      msg.innerText = 'Password reset. Redirecting to login...'; msg.style.color='#2ee07a';
+      setTimeout(()=> { location.href = 'login.html'; }, 900);
+    }
+
+    (function init(){
+      const session = readSession();
+      if(session){
+        const users = readUsers();
+        const user = users.find(u => u.id === session.userId);
+        if(user){ location.href = 'home.html'; return; } else { clearSession(); }
+      }
+      showForm('signupForm');
+    })();
+  </script>
+<script src="clock.js" defer></script>
+</body>
+</html>

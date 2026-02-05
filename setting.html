@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS DREAM website.com - Settings</title>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.0.0/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.0.0/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="auth.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .slider::-webkit-slider-thumb {
+            appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #3B82F6;
+            cursor: pointer;
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 2px rgba(0,0,0,0.3);
+        }
+
+        .slider::-moz-range-thumb {
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #3B82F6;
+            cursor: pointer;
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 2px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const ProfileSection = ({ settings, updateSetting }) => (
+            <div className="bg-white shadow rounded-lg p-6 mb-6">
+                <h3 className="text-lg font-medium text-gray-900 mb-1">Profile</h3>
+                <p className="text-sm text-gray-500 mb-4">Set your account details</p>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                        <input type="text" value={settings.name} onChange={(e) => updateSetting('profile', 'name', e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200" />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                        <input type="text" value={settings.username} onChange={(e) => updateSetting('profile', 'username', e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200" />
+                    </div>
+                </div>
+
+                <div className="mt-4">
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <input type="email" value={settings.email} onChange={(e) => updateSetting('profile', 'email', e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200" />
+                </div>
+            </div>
+        );
+
+        const TimezoneSection = ({ settings, updateSetting }) => (
+            <div className="bg-white shadow rounded-lg p-6 mb-6">
+                <h3 className="text-lg font-medium text-gray-900 mb-1">Timezone & preferences</h3>
+                <p className="text-sm text-gray-500 mb-4">Let us know the time zone and format</p>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">City</label>
+                        <input type="text" value={settings.city} onChange={(e) => updateSetting('timezone', 'city', e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200" />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Timezone</label>
+                        <select value={settings.timezone} onChange={(e) => updateSetting('timezone', 'timezone', e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200">
+                            <option>UTC/GMT -12 hours</option>
+                            <option>UTC/GMT -11 hours</option>
+                            <option>UTC/GMT -10 hours</option>
+                            <option>UTC/GMT -9 hours</option>
+                            <option>UTC/GMT -8 hours</option>
+                            <option>UTC/GMT -7 hours</option>
+                            <option>UTC/GMT -6 hours</option>
+                            <option>UTC/GMT -5 hours</option>
+                            <option>UTC/GMT -4 hours</option>
+                            <option>UTC/GMT -3 hours</option>
+                            <option>UTC/GMT -2 hours</option>
+                            <option>UTC/GMT -1 hours</option>
+                            <option>UTC/GMT +0 hours</option>
+                            <option>UTC/GMT +1 hours</option>
+                            <option>UTC/GMT +2 hours</option>
+                            <option>UTC/GMT +3 hours</option>
+                            <option>UTC/GMT +4 hours</option>
+                            <option>UTC/GMT +5 hours</option>
+                            <option>UTC/GMT +6 hours</option>
+                            <option>UTC/GMT +7 hours</option>
+                            <option>UTC/GMT +8 hours</option>
+                            <option>UTC/GMT +9 hours</option>
+                            <option>UTC/GMT +10 hours</option>
+                            <option>UTC/GMT +11 hours</option>
+                            <option>UTC/GMT +12 hours</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div className="mt-4">
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Date & Time format</label>
+                    <select value={settings.dateTimeFormat} onChange={(e) => updateSetting('timezone', 'dateTimeFormat', e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200">
+                        <option>dd/mm/yyyy 00:00</option>
+                        <option>mm/dd/yyyy 00:00</option>
+                        <option>yyyy-mm-dd 00:00</option>
+                        <option>dd-mm-yyyy 00:00</option>
+                    </select>
+                </div>
+            </div>
+        );
+
+        const MotivationSection = ({ settings, updateSetting }) => (
+            <div className="bg-white shadow rounded-lg p-6 mb-6">
+                <h3 className="text-lg font-medium text-gray-900 mb-1">Motivation & Performance setup</h3>
+                <p className="text-sm text-gray-500 mb-4">Calibrate your desired activity levels</p>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <div className="flex justify-between items-center mb-2">
+                            <span className="text-sm text-gray-700">Desired daily time utilization:</span>
+                            <span className="text-sm font-medium text-gray-900">{settings.dailyTime} hrs</span>
+                        </div>
+                        <input type="range" min="0" max="24" step="0.5" value={settings.dailyTime} onChange={(e) => updateSetting('motivation', 'dailyTime', parseFloat(e.target.value))} className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider" />
+                        <p className="text-xs text-gray-500 mt-2">Find the perfect allocation that suits your workflow and maximizes your potential.</p>
+                    </div>
+
+                    <div>
+                        <div className="flex justify-between items-center mb-2">
+                            <span className="text-sm text-gray-700">Desired daily core work range:</span>
+                            <span className="text-sm font-medium text-gray-900">{Math.floor(settings.coreWorkRange)}-{Math.floor(settings.coreWorkRange) + 3} hrs</span>
+                        </div>
+                        <input type="range" min="0" max="10" step="0.5" value={settings.coreWorkRange} onChange={(e) => updateSetting('motivation', 'coreWorkRange', parseFloat(e.target.value))} className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider" />
+                        <p className="text-xs text-gray-500 mt-2">Define the central hours you are dedicated to your most important tasks, ensuring a balanced focus and productivity during peak performance times.</p>
+                    </div>
+                </div>
+
+                <div className="mt-4">
+                    <a href="#" className="text-blue-600 text-sm hover:text-blue-700 transition duration-200">Learn more about work time classification <i className="fas fa-info-circle ml-1"></i></a>
+                </div>
+            </div>
+        );
+
+        const WorkSection = ({ settings, updateSetting }) => (
+            <div className="bg-white shadow rounded-lg p-6 mb-6">
+                <h3 className="text-lg font-medium text-gray-900 mb-1">Your work</h3>
+                <p className="text-sm text-gray-500 mb-4">Add info about your position</p>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Function</label>
+                        <input type="text" value={settings.function} onChange={(e) => updateSetting('work', 'function', e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200" />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Job Title</label>
+                        <input type="text" value={settings.jobTitle} onChange={(e) => updateSetting('work', 'jobTitle', e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200" />
+                    </div>
+                </div>
+
+                <div className="mt-4">
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Responsibilities</label>
+                    <textarea value={settings.responsibilities} onChange={(e) => updateSetting('work', 'responsibilities', e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200" rows="3"></textarea>
+                </div>
+            </div>
+        );
+
+        const App = () => {
+            const [activeTab, setActiveTab] = React.useState('Account');
+            const session = readSession();
+            const user = session ? readUsers().find(u => u.id === session.userId) : null;
+            const [settings, setSettings] = React.useState({
+                profile: {
+                    name: user ? user.fullname || user.username : 'Guest',
+                    username: user ? user.username : 'guest',
+                    email: user ? user.email : 'guest@example.com'
+                },
+                timezone: {
+                    city: 'New York',
+                    timezone: 'UTC/GMT -4 hours',
+                    dateTimeFormat: 'dd/mm/yyyy 00:00'
+                },
+                motivation: {
+                    dailyTime: 7,
+                    coreWorkRange: 4.5
+                },
+                work: {
+                    function: 'Design',
+                    jobTitle: 'Team Lead designer',
+                    responsibilities: ''
+                },
+                notifications: {
+                    email: true,
+                    push: false,
+                    sms: false
+                },
+                theme: 'light',
+                language: 'en',
+                password: user ? '********' : ''
+            });
+
+            const updateSetting = (section, key, value) => {
+                if (section === 'theme' || section === 'language') {
+                    setSettings(prev => ({
+                        ...prev,
+                        [section]: value
+                    }));
+                } else {
+                    setSettings(prev => ({
+                        ...prev,
+                        [section]: {
+                            ...prev[section],
+                            [key]: value
+                        }
+                    }));
+                }
+            };
+
+            const saveSettings = () => {
+                // Update user data in localStorage
+                if (user) {
+                    const users = readUsers();
+                    const userIndex = users.findIndex(u => u.id === user.id);
+                    if (userIndex !== -1) {
+                        users[userIndex].fullname = settings.profile.name;
+                        users[userIndex].username = settings.profile.username;
+                        users[userIndex].email = settings.profile.email;
+                        saveUsers(users);
+                        // Update session with new username
+                        saveSession({ userId: user.id, username: settings.profile.username });
+                    }
+                }
+                localStorage.setItem('taskPlannerSettings', JSON.stringify(settings));
+                alert('Settings saved successfully!');
+            };
+
+            const renderContent = () => {
+                switch (activeTab) {
+                    case 'Account':
+                        return (
+                            <>
+                                <ProfileSection settings={settings.profile} updateSetting={updateSetting} />
+                                <TimezoneSection settings={settings.timezone} updateSetting={updateSetting} />
+                                <MotivationSection settings={settings.motivation} updateSetting={updateSetting} />
+                                <WorkSection settings={settings.work} updateSetting={updateSetting} />
+                            </>
+                        );
+                    case 'Security':
+                        return <SecuritySection settings={settings} updateSetting={updateSetting} />;
+                    case 'Team':
+                        return <TeamSection />;
+                    case 'Notifications':
+                        return <NotificationsSection settings={settings.notifications} updateSetting={updateSetting} />;
+                    case 'Sharing':
+                        return <SharingSection />;
+                    case 'AI Chart Bot':
+                        return <AIChartBotSection />;
+                    case 'Helper':
+                        return <HelperSection />;
+                    case 'Questions':
+                        return <QuestionsSection />;
+                    default:
+                        return null;
+                }
+            };
+
+            return (
+                <div className="flex h-screen bg-gray-50">
+                    {/* Left Sidebar */}
+                    <div className="w-64 bg-white border-r border-gray-200 flex flex-col">
+                        {/* Header */}
+                        <div className="p-6 border-b border-gray-200">
+                            <h1 className="text-lg font-semibold text-gray-900">{user ? `Welcome, ${user.username}` : 'CS DREAM website.com'}</h1>
+                        </div>
+
+                        {/* Company Selection */}
+                        <div className="px-6 py-4">
+                            <div className="flex items-center space-x-3">
+                                <img src="https://placehold.co/32x32/3B82F6/FFFFFF?text=NG" alt="Company logo" className="w-8 h-8 rounded-full" />
+                                <div className="flex-1">
+                                    <div className="text-sm font-medium text-gray-900">NiceGuys Co.</div>
+                                    <i className="fas fa-chevron-down text-gray-400 text-xs mt-1"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Navigation */}
+                        <nav className="flex-1 px-4">
+                            <div className="space-y-1">
+                                <a href="home.html" className="flex items-center justify-between px-3 py-2 rounded-md text-sm font-medium transition duration-200 text-gray-600 hover:bg-gray-50 hover:text-gray-900">
+                                    <div className="flex items-center space-x-3">
+                                        <i className="fas fa-home w-5"></i>
+                                        <span>HOME</span>
+                                    </div>
+                                </a>
+                                <a href="about.html" className="flex items-center justify-between px-3 py-2 rounded-md text-sm font-medium transition duration-200 text-gray-600 hover:bg-gray-50 hover:text-gray-900">
+                                    <div className="flex items-center space-x-3">
+                                        <i className="fas fa-info-circle w-5"></i>
+                                        <span>About</span>
+                                    </div>
+                                </a>
+                                <a href="coding.html" className="flex items-center justify-between px-3 py-2 rounded-md text-sm font-medium transition duration-200 text-gray-600 hover:bg-gray-50 hover:text-gray-900">
+                                    <div className="flex items-center space-x-3">
+                                        <i className="fas fa-code w-5"></i>
+                                        <span>Coding</span>
+                                    </div>
+                                </a>
+                                <a href="service.html" className="flex items-center justify-between px-3 py-2 rounded-md text-sm font-medium transition duration-200 text-gray-600 hover:bg-gray-50 hover:text-gray-900">
+                                    <div className="flex items-center space-x-3">
+                                        <i className="fas fa-cogs w-5"></i>
+                                        <span>Services</span>
+                                    </div>
+                                </a>
+                                <a href="contact.html" className="flex items-center justify-between px-3 py-2 rounded-md text-sm font-medium transition duration-200 text-gray-600 hover:bg-gray-50 hover:text-gray-900">
+                                    <div className="flex items-center space-x-3">
+                                        <i className="fas fa-envelope w-5"></i>
+                                        <span>CONTACT US</span>
+                                    </div>
+                                </a>
+                                <NavItem icon="fas fa-cog" text="Settings" count="" active={true} />
+                                <NavItem icon="fas fa-users" text="Team" count="" active={false} />
+                            </div>
+                        </nav>
+
+                        {/* User Profile */}
+                        <div className="p-4 border-t border-gray-200">
+                            <div className="flex items-center space-x-3">
+                                <img src={user ? profilePicFor(user.username, 32) : "https://placehold.co/32x32/6B7280/FFFFFF?text=U"} alt="User avatar" className="w-8 h-8 rounded-full" />
+                                <div className="flex-1">
+                                    <div className="text-sm font-medium text-gray-900">{user ? user.username : 'Guest'}</div>
+                                    <div className="flex space-x-2 mt-1">
+                                        <button className="text-gray-400 hover:text-gray-600 transition duration-200">
+                                            <i className="fas fa-bell"></i>
+                                        </button>
+                                        <button className="text-gray-400 hover:text-gray-600 transition duration-200">
+                                            <i className="fas fa-cog"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Main Content */}
+                    <div className="flex-1 flex">
+                        <div className="flex-1 overflow-auto">
+                            {/* Settings Header */}
+                            <div className="p-6 border-b border-gray-200">
+                                <h2 className="text-2xl font-semibold text-gray-900">Settings</h2>
+                                <p className="text-sm text-gray-500 mt-1">Manage your account settings and preferences</p>
+                            </div>
+
+                            {/* Tabs */}
+                            <div className="px-6 border-b border-gray-200">
+                                <div className="flex space-x-8">
+                                    <TabItem text="Account" active={activeTab === 'Account'} onClick={() => setActiveTab('Account')} />
+                                    <TabItem text="Security" active={activeTab === 'Security'} onClick={() => setActiveTab('Security')} />
+                                    <TabItem text="Team" active={activeTab === 'Team'} onClick={() => setActiveTab('Team')} />
+                                    <TabItem text="Notifications" active={activeTab === 'Notifications'} onClick={() => setActiveTab('Notifications')} />
+                                    <TabItem text="Sharing" active={activeTab === 'Sharing'} onClick={() => setActiveTab('Sharing')} />
+                                    <TabItem text="AI Chart Bot" active={activeTab === 'AI Chart Bot'} onClick={() => setActiveTab('AI Chart Bot')} />
+                                    <TabItem text="Helper" active={activeTab === 'Helper'} onClick={() => setActiveTab('Helper')} />
+                                    <TabItem text="Questions" active={activeTab === 'Questions'} onClick={() => setActiveTab('Questions')} />
+                                </div>
+                            </div>
+
+                            {/* Settings Content */}
+                            <div className="p-6">
+                                {renderContent()}
+                                {activeTab === 'Account' && (
+                                    <>
+                                        <div className="bg-white shadow rounded-lg p-6 mb-6">
+                                            <h3 className="text-lg font-medium text-gray-900 mb-1">Appearance</h3>
+                                            <p className="text-sm text-gray-500 mb-4">Customize the look and feel</p>
+
+                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                                <div>
+                                                    <label className="block text-sm font-medium text-gray-700 mb-1">Theme</label>
+                                                    <select value={settings.theme} onChange={(e) => updateSetting('theme', 'theme', e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200">
+                                                        <option value="light">Light</option>
+                                                        <option value="dark">Dark</option>
+                                                        <option value="auto">Auto</option>
+                                                    </select>
+                                                </div>
+                                                <div>
+                                                    <label className="block text-sm font-medium text-gray-700 mb-1">Language</label>
+                                                    <select value={settings.language} onChange={(e) => updateSetting('language', 'language', e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200">
+                                                        <option value="en">English</option>
+                                                        <option value="es">Spanish</option>
+                                                        <option value="fr">French</option>
+                                                        <option value="de">German</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div className="bg-white shadow rounded-lg p-6 mb-6">
+                                            <h3 className="text-lg font-medium text-gray-900 mb-1">Privacy</h3>
+                                            <p className="text-sm text-gray-500 mb-4">Manage your privacy settings</p>
+
+                                            <div className="space-y-4">
+                                                <div className="flex items-center justify-between">
+                                                    <div>
+                                                        <h4 className="text-sm font-medium text-gray-900">Profile visibility</h4>
+                                                        <p className="text-sm text-gray-500">Make your profile visible to others</p>
+                                                    </div>
+                                                    <label className="relative inline-flex items-center cursor-pointer">
+                                                        <input type="checkbox" defaultChecked className="sr-only peer" />
+                                                        <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                                    </label>
+                                                </div>
+
+                                                <div className="flex items-center justify-between">
+                                                    <div>
+                                                        <h4 className="text-sm font-medium text-gray-900">Data sharing</h4>
+                                                        <p className="text-sm text-gray-500">Allow sharing of anonymized data for improvements</p>
+                                                    </div>
+                                                    <label className="relative inline-flex items-center cursor-pointer">
+                                                        <input type="checkbox" defaultChecked className="sr-only peer" />
+                                                        <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </>
+                                )}
+                                <div className="mt-8 flex justify-end">
+                                    <button onClick={saveSettings} className="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-200">
+                                        Save Changes
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Right Sidebar - Profile Photo */}
+                        <div className="w-80 bg-white border-l border-gray-200 p-6">
+                            <div className="flex flex-col items-center">
+                                <div className="relative">
+                                    <img src={user ? profilePicFor(user.username) : "https://placehold.co/120x120/6B7280/FFFFFF?text=U"} alt="Profile photo" className="w-30 h-30 rounded-full" />
+                                    <button className="absolute bottom-0 right-0 bg-white rounded-full p-2 shadow-md hover:shadow-lg transition duration-200">
+                                        <i className="fas fa-camera text-gray-600"></i>
+                                    </button>
+                                </div>
+                                <div className="mt-4 text-sm text-gray-900 font-medium">{user ? user.username : 'Guest'}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const NavItem = ({ icon, text, count, active }) => {
+            return (
+                <a href="#" className={`flex items-center justify-between px-3 py-2 rounded-md text-sm font-medium transition duration-200 ${active ? 'bg-gray-100 text-gray-900' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'}`}>
+                    <div className="flex items-center space-x-3">
+                        <i className={`${icon} w-5`}></i>
+                        <span>{text}</span>
+                    </div>
+                    {count && (
+                        <span className="inline-flex items-center justify-center px-2 py-0.5 text-xs font-medium bg-red-100 text-red-800 rounded-full">
+                            {count}
+                        </span>
+                    )}
+                </a>
+            );
+        };
+
+        const TabItem = ({ text, active, onClick }) => {
+            return (
+                <button onClick={onClick} className={`px-1 py-4 text-sm font-medium border-b-2 transition duration-200 ${active ? 'border-gray-900 text-gray-900' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'}`}>
+                    {text}
+                </button>
+            );
+        };
+
+        const NotificationsSection = ({ settings, updateSetting }) => (
+            <div className="bg-white shadow rounded-lg p-6 mb-6">
+                <h3 className="text-lg font-medium text-gray-900 mb-1">Notifications</h3>
+                <p className="text-sm text-gray-500 mb-4">Choose how you want to be notified</p>
+
+                <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                        <div>
+                            <h4 className="text-sm font-medium text-gray-900">Email notifications</h4>
+                            <p className="text-sm text-gray-500">Receive notifications via email</p>
+                        </div>
+                        <label className="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked={settings.email} onChange={(e) => updateSetting('notifications', 'email', e.target.checked)} className="sr-only peer" />
+                            <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                        </label>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                        <div>
+                            <h4 className="text-sm font-medium text-gray-900">Push notifications</h4>
+                            <p className="text-sm text-gray-500">Receive push notifications on your device</p>
+                        </div>
+                        <label className="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked={settings.push} onChange={(e) => updateSetting('notifications', 'push', e.target.checked)} className="sr-only peer" />
+                            <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                        </label>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                        <div>
+                            <h4 className="text-sm font-medium text-gray-900">SMS notifications</h4>
+                            <p className="text-sm text-gray-500">Receive notifications via SMS</p>
+                        </div>
+                        <label className="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked={settings.sms} onChange={(e) => updateSetting('notifications', 'sms', e.target.checked)} className="sr-only peer" />
+                            <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        );
+
+        const SharingSection = () => (
+            <div className="bg-white shadow rounded-lg p-6 mb-6">
+                <h3 className="text-lg font-medium text-gray-900 mb-1">Sharing</h3>
+                <p className="text-sm text-gray-500 mb-4">Manage your sharing preferences</p>
+                <p className="text-gray-600">Sharing settings coming soon...</p>
+            </div>
+        );
+
+        const AIChartBotSection = () => (
+            <div className="bg-white shadow rounded-lg p-6 mb-6">
+                <h3 className="text-lg font-medium text-gray-900 mb-1">AI Chart Bot</h3>
+                <p className="text-sm text-gray-500 mb-4">Connect to our AI-powered chart generation tool</p>
+
+                <div className="space-y-4">
+                    <p className="text-gray-600">The AI Chart Bot is powered by our Python script (ChatAI.py) that provides intelligent chart creation and data visualization capabilities.</p>
+
+                    <div className="bg-blue-50 p-4 rounded-lg">
+                        <h4 className="text-sm font-semibold text-blue-900 mb-2">Features:</h4>
+                        <ul className="text-sm text-blue-800 space-y-1">
+                            <li>• Automated chart generation from data</li>
+                            <li>• AI-powered insights and recommendations</li>
+                            <li>• Multiple chart types and customization</li>
+                            <li>• Real-time data processing</li>
+                        </ul>
+                    </div>
+
+                    <div className="flex space-x-4">
+                        <button onClick={() => window.open('ChatAI.py', '_blank')} className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-200">
+                            Launch AI Chart Bot
+                        </button>
+                        <a href="ChatAI.py" download className="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition duration-200">
+                            Download Script
+                        </a>
+                    </div>
+
+                    <p className="text-xs text-gray-500">Note: The AI Chart Bot requires Python environment to run. Click "Launch" to open the script or "Download" to save it locally.</p>
+                </div>
+            </div>
+        );
+
+        const HelperSection = () => (
+            <div className="bg-white shadow rounded-lg p-6 mb-6">
+                <h3 className="text-lg font-medium text-gray-900 mb-1">Helper</h3>
+                <p className="text-sm text-gray-500 mb-4">Manage your helper tools</p>
+                <p className="text-gray-600">Helper settings coming soon...</p>
+            </div>
+        );
+
+        const TeamSection = () => (
+            <div className="bg-white shadow rounded-lg p-6 mb-6">
+                <h3 className="text-lg font-medium text-gray-900 mb-1">Our Team</h3>
+                <p className="text-sm text-gray-500 mb-4">Meet the talented individuals behind CS DREAM website</p>
+
+                <div className="space-y-6">
+                    <div className="flex items-start space-x-4 p-4 bg-gray-50 rounded-lg">
+                        <img src="https://via.placeholder.com/60/3B82F6/FFFFFF?text=UP" alt="Umukundwa Penuel Price" className="w-15 h-15 rounded-full" />
+                        <div>
+                            <h4 className="text-md font-semibold text-gray-900">Umukundwa Penuel Price</h4>
+                            <p className="text-sm text-gray-600">Lead Developer & Project Manager</p>
+                            <p className="text-sm text-gray-500 mt-1">2 years of coding experience</p>
+                            <p className="text-sm text-green-600 font-medium">Certified Developer</p>
+                            <p className="text-xs text-gray-400 mt-2">Specializes in full-stack development, UI/UX design, and team coordination. Passionate about creating innovative web solutions.</p>
+                        </div>
+                    </div>
+
+                    <div className="flex items-start space-x-4 p-4 bg-gray-50 rounded-lg">
+                        <img src="https://via.placeholder.com/60/10B981/FFFFFF?text=KT" alt="Kami Trevor" className="w-15 h-15 rounded-full" />
+                        <div>
+                            <h4 className="text-md font-semibold text-gray-900">Kami Trevor</h4>
+                            <p className="text-sm text-gray-600">Backend Developer</p>
+                            <p className="text-sm text-gray-500 mt-1">2 years of coding experience</p>
+                            <p className="text-xs text-gray-400 mt-2">Expert in server-side technologies, database management, and API development. Focuses on building robust and scalable systems.</p>
+                        </div>
+                    </div>
+
+                    <div className="flex items-start space-x-4 p-4 bg-gray-50 rounded-lg">
+                        <img src="https://via.placeholder.com/60/F59E0B/FFFFFF?text=NP" alt="Ndikumana Pie" className="w-15 h-15 rounded-full" />
+                        <div>
+                            <h4 className="text-md font-semibold text-gray-900">Ndikumana Pie</h4>
+                            <p className="text-sm text-gray-600">Frontend Developer</p>
+                            <p className="text-sm text-gray-500 mt-1">1.5 years of coding experience</p>
+                            <p className="text-sm text-green-600 font-medium">Certified Developer</p>
+                            <p className="text-xs text-gray-400 mt-2">Specializes in modern frontend frameworks, responsive design, and user experience optimization. Loves creating beautiful interfaces.</p>
+                        </div>
+                    </div>
+
+                    <div className="flex items-start space-x-4 p-4 bg-gray-50 rounded-lg">
+                        <img src="https://via.placeholder.com/60/EF4444/FFFFFF?text=KB" alt="Kwizera Benny" className="w-15 h-15 rounded-full" />
+                        <div>
+                            <h4 className="text-md font-semibold text-gray-900">Kwizera Benny</h4>
+                            <p className="text-sm text-gray-600">Full-Stack Developer & QA Tester</p>
+                            <p className="text-sm text-gray-500 mt-1">3 years of coding experience</p>
+                            <p className="text-sm text-green-600 font-medium">Certified Developer</p>
+                            <p className="text-xs text-gray-400 mt-2">Experienced in both frontend and backend development with extensive testing expertise. Ensures high-quality, bug-free applications.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="mt-6 p-4 bg-blue-50 rounded-lg">
+                    <h4 className="text-md font-semibold text-blue-900 mb-2">About CS DREAM</h4>
+                    <p className="text-sm text-blue-700">CS DREAM is a collaborative project created by passionate developers committed to advancing technology education and providing valuable resources for coding enthusiasts worldwide.</p>
+                </div>
+            </div>
+        );
+
+        const SecuritySection = ({ settings, updateSetting }) => {
+            const [showPassword, setShowPassword] = React.useState(false);
+            const [changePassword, setChangePassword] = React.useState('');
+            const [confirmPassword, setConfirmPassword] = React.useState('');
+            const [verificationCode, setVerificationCode] = React.useState('');
+            const [step, setStep] = React.useState(1); // 1: show password, 2: verify, 3: change
+
+            const handleChangePassword = () => {
+                if (step === 1) {
+                    alert('To change your password, you must wait 60 days or use the Forgot Password feature on the login page.');
+                    // Or redirect to login
+                    // window.location.href = 'login.html';
+                } else if (step === 2) {
+                    if (verificationCode === '123456') { // dummy code
+                        setStep(3);
+                    } else {
+                        alert('Invalid verification code.');
+                    }
+                } else if (step === 3) {
+                    if (changePassword.length < 8) {
+                        alert('Password must be at least 8 characters.');
+                    } else if (changePassword !== confirmPassword) {
+                        alert('Passwords do not match.');
+                    } else {
+                        // Update password in localStorage
+                        (async () => {
+                            const hashed = await hashPassword(changePassword);
+                            const users = readUsers();
+                            const userIndex = users.findIndex(u => u.id === user.id);
+                            if (userIndex !== -1) {
+                                users[userIndex].password = hashed;
+                                saveUsers(users);
+                                alert('Password changed successfully!');
+                                setStep(1);
+                                setChangePassword('');
+                                setConfirmPassword('');
+                                setVerificationCode('');
+                            } else {
+                                alert('Error updating password.');
+                            }
+                        })();
+                    }
+                }
+            };
+
+            return (
+                <div className="bg-white shadow rounded-lg p-6 mb-6">
+                    <h3 className="text-lg font-medium text-gray-900 mb-1">Security</h3>
+                    <p className="text-sm text-gray-500 mb-4">Manage your account security</p>
+
+                    <div className="space-y-4">
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-1">Current Password</label>
+                            <div className="relative">
+                                <input type={showPassword ? "text" : "password"} value={settings.password} readOnly className="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100" />
+                                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                    <i className={`fas ${showPassword ? 'fa-eye-slash' : 'fa-eye'} text-gray-400`}></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        {step === 1 && (
+                            <button onClick={() => setStep(2)} className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
+                                Change Password
+                            </button>
+                        )}
+
+                        {step === 2 && (
+                            <div>
+                                <label className="block text-sm font-medium text-gray-700 mb-1">Verification Code</label>
+                                <input type="text" value={verificationCode} onChange={(e) => setVerificationCode(e.target.value)} placeholder="Enter verification code" className="w-full px-3 py-2 border border-gray-300 rounded-md" />
+                                <button onClick={handleChangePassword} className="mt-2 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
+                                    Verify
+                                </button>
+                            </div>
+                        )}
+
+                        {step === 3 && (
+                            <div className="space-y-4">
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-1">New Password</label>
+                                    <input type="password" value={changePassword} onChange={(e) => setChangePassword(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-md" />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-1">Confirm New Password</label>
+                                    <input type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} className="w-full px-3 py-2 border border-gray-300 rounded-md" />
+                                </div>
+                                <button onClick={handleChangePassword} className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">
+                                    Update Password
+                                </button>
+                            </div>
+                        )}
+
+                        <div className="mt-4">
+                            <h4 className="text-sm font-medium text-gray-900 mb-2">Delete Account</h4>
+                            <p className="text-sm text-gray-500 mb-2">Permanently delete your account and all associated data.</p>
+                            <button onClick={() => {
+                                if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+                                    const users = readUsers();
+                                    const userIndex = users.findIndex(u => u.id === user.id);
+                                    if (userIndex !== -1) {
+                                        users.splice(userIndex, 1);
+                                        saveUsers(users);
+                                        clearSession();
+                                        alert('Account deleted successfully.');
+                                        window.location.href = 'home.html';
+                                    }
+                                }
+                            }} className="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700">
+                                Delete Account
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const QuestionsSection = () => (
+            <div className="bg-white shadow rounded-lg p-6 mb-6">
+                <h3 className="text-lg font-medium text-gray-900 mb-1">Questions</h3>
+                <p className="text-sm text-gray-500 mb-4">Frequently asked questions</p>
+                <p className="text-gray-600">FAQ section coming soon...</p>
+            </div>
+        );
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+<script src="clock.js" defer></script>
+</body>
+</html>

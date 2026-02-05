@@ -1,0 +1,3563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS DREAM - Central Hub | Videos, Coding, Hacking & Tricks</title>
+    <style>
+        /* ------------------------------------------------------------------ */
+        /* --- CSS STYLES --- */
+        /* ------------------------------------------------------------------ */
+
+        /* 🌍 BODY GENERAL SETTINGS */
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f4f4f4;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            transition: 0.4s;
+        }
+
+        /* 🔄 SCROLL TEXT */
+        .scroll-text {
+            background: #347;
+            color: white;
+            padding: 8px;
+            animation: scroll 15s linear infinite;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        @keyframes scroll {
+            0% {transform: translateX(100%);}
+            100% {transform: translateX(-100%);}
+        }
+
+        /* 🌟 LOGO (Glowing Neon + Bounce Animation) */
+        .logo {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #00ffff;
+            letter-spacing: 2px;
+            text-shadow:
+                0 0 5px #0ff,
+                0 0 10px #0ff,
+                0 0 20px #0ff,
+                0 0 40px #00f,
+                0 0 80px #0ff;
+            animation: glow 2s ease-in-out infinite alternate, bounce 3s ease-in-out infinite;
+            cursor: default;
+            order: 1;
+            white-space: nowrap;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #0ff, 0 0 20px #00f, 0 0 40px #0ff, 0 0 60px #00f; }
+            to { text-shadow: 0 0 20px #00f, 0 0 40px #0ff, 0 0 80px #00f, 0 0 120px #0ff; }
+        }
+
+        @keyframes bounce {
+            0%,100% {transform: translateY(0);}
+            50% {transform: translateY(-6px);}
+        }
+
+        /* 🧭 NAVIGATION BAR */
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            background: linear-gradient(135deg, #222 0%, #1a1a1a 100%);
+            padding: 12px 28px;
+            position: relative;
+            z-index: 2000;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border-bottom: 1px solid rgba(0, 150, 180, 0.1);
+        }
+        
+        /* Second nav-container with navigation items */
+        nav.nav-container {
+            justify-content: center;
+            gap: 30px;
+            padding: 12px 20px;
+            flex-wrap: nowrap;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 🎛️ ACTION BUTTONS (Search,  mode, Translate) */
+        #languageSelect, #searchInput {
+            width: 150px;
+            padding: 6px 10px;
+            border-radius: 40px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            order: 2;
+        }
+
+        #searchInput { width: 150px; }
+
+        .-mode-switch {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            order: 3;
+        }
+
+        /* 🌓 SWITCH STYLING */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 20px;
+        }
+
+        .switch input {display: none;}
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #555;
+            transition: 0.4s;
+            border-radius: 20px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 14px;
+            width: 14px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {background-color: #0ff; box-shadow: 0 0 10px #0ff;}
+        input:checked + .slider:before {transform: translateX(20px);}
+
+        /* 🌙  MODE STYLE - WhatsApp Chat Theme */
+        .-mode {
+            background: #0B141A;
+            color: #EDEDED;
+        }
+        .-mode .scroll-text {
+            background: #202C33;
+            color: #EDEDED;
+        }
+        .-mode .logo {
+            color: #25D366;
+            text-shadow: 0 0 10px #25D366, 0 0 20px #075E54;
+        }
+        .-mode .nav-container {
+            background: #202C33;
+        }
+        .-mode .nav-container a,
+        .-mode .dropdown a {
+            color: #EDEDED;
+        }
+        .-mode .nav-container a:hover,
+        .-mode .dropdown a:hover {
+            color: #25D366;
+            background: #111;
+        }
+        .-mode .dropdown {
+            background: #202C33;
+            box-shadow: 0 4px 16px #0008;
+        }
+        .-mode .nav-right a {
+            background: #25D366;
+            color: #0B141A;
+        }
+        .-mode .nav-right a:hover {
+            background: #075E54;
+            color: #EDEDED;
+        }
+        .-mode .sidebar {
+            background: #111B21;
+            color: #EDEDED;
+        }
+        .-mode .sidebar-menu {
+            background: #202C33;
+        }
+        .-mode .sidebar-menu a,
+        .-mode .sidebar-menu .sidebar-toggle {
+            color: #EDEDED;
+        }
+        .-mode .sidebar-menu a:hover,
+        .-mode .sidebar-menu .sidebar-toggle:hover {
+            background: #075E54;
+            color: #25D366;
+        }
+        .-mode .video-card {
+            background: #202C33;
+            color: #EDEDED;
+            box-shadow: 0 2px 6px #0006;
+        }
+        .-mode .video-card h4 {
+            background: #111B21;
+            color: #25D366;
+        }
+        .-mode .image-scroll img {
+            filter: brightness(0.8) saturate(1.2);
+        }
+        .-mode .whatsapp-btn {
+            background: #25D366;
+            color: #111B21;
+            box-shadow: 0 0 10px #25D366, 0 0 30px #075E54;
+        }
+        .-mode .-mode-switch {
+            color: #25D366;
+        }
+        .-mode #languageSelect,
+        .-mode #searchInput,
+        .-mode #sidebarSearch {
+            background: #111B21;
+            color: #EDEDED;
+            border: 1px solid #202C33;
+        }
+        .-mode .switch .slider {
+            background-color: #202C33;
+        }
+        .-mode input:checked + .slider {
+            background-color: #25D366;
+            box-shadow: 0 0 10px #25D366;
+        }
+        .-mode footer {
+            background: #202C33;
+            color: #25D366;
+        }
+
+        /* NAVIGATION ITEMS */
+        .nav-item {position: relative; display: flex; align-items: center;}
+        .nav-container a {
+            color:red;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 6px 8px;
+            display: inline-block;
+        }
+        .nav-container a:hover {color: #ffdd1f;}
+
+        /* 🔽 DROPDOWN MENUS */
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #222;
+            min-width: 180px;
+            border-radius: 6px;
+            padding: 8px 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            z-index: 3000;
+        }
+        .dropdown a {
+            display: block;
+            padding: 10px 14px;
+            color: #fff;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .dropdown a:hover {
+            background: #333;
+            color: #ffdd57;
+        }
+        .nav-item:hover > .dropdown {display: flex;}
+
+        /* RIGHT SIDE LOGIN/SIGNUP */
+        .nav-right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-left: auto;
+            order: 10;
+        }
+        .nav-right a {
+            color: #00ff88;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: 0.3s;
+            background: none;
+        }
+        .nav-right a:hover {
+            background: rgba(0,255,136,0.1);
+            color: #00ffff;
+        }
+
+        /* --- USER PROFILE STYLES --- */
+        .user-profile-widget {
+            display: flex;
+            align-items: center;
+            color: #00ff88;
+            font-weight: 700;
+            cursor: pointer;
+            gap: 8px;
+            margin-left: auto;
+            padding: 4px 8px;
+            border-radius: 14px;
+            transition: background 0.2s;
+            font-size: 14px;
+            position: relative;
+            order: 10;
+        }
+        
+        /* Ensure visible when not hidden */
+        .user-profile-widget:not(.hidden) {
+            display: flex !important;
+        }
+        
+        .user-profile-widget:hover {
+            background: rgba(0,255,136,0.08);
+        }
+        .profile-pic {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px solid #00ff88;
+            box-shadow: 0 0 5px rgba(0,255,136,0.3);
+        }
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        /* Small dropdown menu shown when clicking the profile in the header */
+        .user-menu {
+            /* Default is absolute, but JS will switch to fixed when opened to avoid stacking/context issues */
+            position: absolute;
+            right: 6px;
+            top: calc(100% + 8px);
+            background: rgba(10, 10, 10, 0.95);
+            color: #00ff88;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0,255,136,0.1);
+            min-width: 140px;
+            display: none;
+            flex-direction: column;
+            z-index: 100000; /* very high so it sits above fixed sidebars */
+            overflow: hidden;
+            border: 1px solid rgba(0,255,136,0.2);
+            pointer-events: auto;
+        }
+        .user-menu a {
+            display: block;
+            padding: 8px 12px;
+            text-decoration: none;
+            color: #00ff88;
+            font-weight: 600;
+        }
+        .user-menu a:hover { background: rgba(0,255,136,0.1); }
+        .user-menu.visible { display: flex; }
+
+        /* 🧱 CONTAINER & CONTENT */
+        .container {
+            display: flex;
+            margin: 30px;
+            flex: 1;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .sidebar {
+            width: 22%;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .content {
+            flex: 1;
+            padding: 0;
+            min-width: 300px;
+        }
+
+        .sidebar h3 {
+            margin-top: 24px;
+            margin-bottom: 14px;
+            font-size: 1.05em;
+            color: #1a1a1a;
+            font-weight: 700;
+            border-bottom: 2px solid rgba(0, 150, 180, 0.2);
+            padding-bottom: 10px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar li {
+            margin: 8px 0;
+        }
+
+        .sidebar a {
+            color: #347;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover {
+            background: rgba(0, 150, 180, 0.1);
+            color: #0099cc;
+            transform: translateX(4px);
+        }
+
+        .-mode .sidebar {
+            background: linear-gradient(180deg, #111B21 0%, #162635 100%);
+        }
+
+        .-mode .sidebar h3 {
+            color: #EDEDED;
+            border-bottom-color: rgba(37, 211, 102, 0.2);
+        }
+
+        .-mode .sidebar a {
+            color: #25D366;
+        }
+
+        .-mode .sidebar a:hover {
+            background: rgba(37, 211, 102, 0.1);
+            color: #4ee5a0;
+        }
+
+        /* User Profile Sidebar Content */
+        .user-sidebar-profile {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 16px rgba(0, 150, 180, 0.08);
+            border: 1px solid rgba(0, 150, 180, 0.1);
+        }
+        .user-sidebar-profile .profile-pic-lg {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 15px;
+            border: 4px solid #00ccff;
+            box-shadow: 0 4px 12px rgba(0, 204, 255, 0.3);
+        }
+        .user-sidebar-profile h4 {
+            margin: 0 0 10px;
+            color: #1a1a1a;
+            font-weight: 700;
+        }
+        .user-sidebar-profile button {
+            background: linear-gradient(135deg, #00a8cc 0%, #006a96 100%);
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .user-sidebar-profile button:hover {
+            box-shadow: 0 6px 16px rgba(0, 150, 180, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .-mode .user-sidebar-profile {
+            background: linear-gradient(180deg, #111B21 0%, #162635 100%);
+            border-color: rgba(37, 211, 102, 0.1);
+        }
+        .-mode .user-sidebar-profile h4 {
+            color: #EDEDED;
+        }
+        .-mode .user-sidebar-profile .profile-pic-lg {
+            border-color: #25D366;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+        .-mode .user-sidebar-profile button {
+            background: linear-gradient(135deg, #25D366 0%, #1aa857 100%);
+            color: #111B21;
+        }
+
+        .-mode .user-sidebar-profile button:hover {
+            box-shadow: 0 6px 16px rgba(37, 211, 102, 0.3);
+        }
+        /* End of Profile Sidebar Styles */
+
+        /* Logic to hide content when form is active */
+        .container.form-active .sidebar,
+        .container.form-active .content {
+            display: none;
+        }
+        .container.form-active {
+            justify-content: center;
+            align-items: center;
+            flex-wrap: nowrap;
+        }
+        
+        /* FORM MAIN CONTAINER */
+        .form-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            width: 100%;
+        }
+
+        .form-card {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        /* TAB TOGGLE */
+        .form-toggle {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .form-toggle button {
+            flex: 1;
+            padding: 10px 0;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            background: none;
+            cursor: pointer;
+            color: #555;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .form-toggle .active-tab {
+            color: #347; /* Primary Color from your scroll-text */
+            border-bottom: 3px solid #347;
+        }
+
+        /* FORM ELEMENTS */
+        .auth-form h3 {
+            text-align: center;
+            color: #347;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #00ffff; /* Neon glow color */
+            box-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+            outline: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: #00ffff; /* Primary/Neon Action Color */
+            color: #222;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            margin-top: 15px;
+            transition: background 0.3s, transform 0.1s, box-shadow 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 255, 255, 0.3);
+        }
+
+        .submit-btn:hover {
+            background: #4dffff;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(0, 255, 255, 0.4);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Chat modal hidden state */
+        .chat-modal.hidden {
+            display: none;
+        }
+
+        .forgot-link {
+            display: block;
+            text-align: right;
+            font-size: 13px;
+            color: #347;
+            margin-top: 5px;
+            text-decoration: none;
+        }
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        /*  MODE ADJUSTMENTS FOR FORM (WhatsApp Theme) */
+        .-mode .form-container {
+            background: #0B141A;
+        }
+        .-mode .form-card {
+            background: #111B21;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .-mode .auth-form h3 {
+            color: #25D366; /* WhatsApp Green */
+        }
+        .-mode .input-group label {
+            color: #EDEDED;
+        }
+        .-mode .input-group input {
+            background: #202C33;
+            border: 1px solid #333;
+            color: #EDEDED;
+        }
+        .-mode .input-group input:focus {
+            border-color: #25D366;
+            box-shadow: 0 0 5px rgba(37, 211, 102, 0.5);
+        }
+        .-mode .form-toggle button {
+            color: #EDEDED;
+        }
+        .-mode .form-toggle .active-tab {
+            color: #25D366;
+            border-bottom-color: #25D366;
+        }
+        .-mode .submit-btn {
+            background: #25D366;
+            color: #111B21;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+        .-mode .submit-btn:hover {
+            background: #075E54;
+            color: #EDEDED;
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4);
+        }
+        .-mode .forgot-link {
+            color: #25D366;
+        }
+
+        /* ------------------------------------------------------------------ */
+        /* --- SIDEBAR MENU STYLES (for mobile/hamburger) --- */
+        /* ------------------------------------------------------------------ */
+        .hamburger-icon {
+            cursor: pointer;
+            display: none; /* Hidden on desktop */
+            flex-direction: column;
+            gap: 4px;
+            margin-left: 20px;
+            order: 9;
+        }
+        .hamburger-icon div {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            transition: 0.3s;
+        }
+
+        .sidebar-menu {
+            position: fixed;
+            top: 0;
+            left: -300px; /* Hidden off-screen on the left */
+            width: 280px;
+            height: 100%;
+            background: #222;
+            color: white;
+            z-index: 5000;
+            padding: 20px 0;
+            box-shadow: 4px 0 10px rgba(0,0,0,0.5);
+            transition: left 0.3s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            border-right: 1px solid rgba(255,255,255,0.02);
+        }
+
+        .sidebar-menu.active {
+            left: 0;
+        }
+
+        .sidebar-menu a {
+            padding: 12px 20px;
+            text-decoration: none;
+            color: #ddd;
+            display: block;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .sidebar-menu a:hover {
+            background: #333;
+            color: #00ffff;
+        }
+
+        .sidebar-menu .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #ff5555;
+        }
+
+        .sidebar-item {
+            border-bottom: 1px solid #333;
+        }
+
+        .sidebar-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            background: #333;
+            color: #ffdd57 !important;
+            font-weight: bold;
+        }
+        .sidebar-toggle:hover {
+            background: #444 !important;
+            color: #fff !important;
+        }
+
+        .sidebar-submenu {
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            padding-left: 10px;
+            background: #111;
+        }
+        .sidebar-submenu a {
+            padding-left: 30px;
+            font-size: 14px;
+            color: #aaa;
+        }
+        .sidebar-submenu a:hover {
+            background: #222;
+        }
+        
+        /* ------------------------------------------------------------------ */
+        /* --- VIDEO GALLERY STYLES --- */
+        /* ------------------------------------------------------------------ */
+
+        /* Top and Lower sections backgrounds */
+        .top-section {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 100%);
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .top-section h2 {
+            margin: 0 0 24px 0;
+            font-size: 1.8em;
+            color: #1a1a1a;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00a8cc 0%, #006a96 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .lower-section {
+            background: linear-gradient(135deg, #ffffff 0%, #faf9ff 100%);
+            padding: 28px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .lower-section h3 {
+            margin: 0 0 24px 0;
+            font-size: 1.5em;
+            color: #1a1a1a;
+            font-weight: 800;
+        }
+
+        .-mode .top-section {
+            background: linear-gradient(135deg, #111B21 0%, #162635 100%);
+        }
+
+        .-mode .top-section h2 {
+            color: #EDEDED;
+            background: linear-gradient(135deg, #25D366 0%, #1aa857 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .-mode .lower-section {
+            background: linear-gradient(135deg, #111B21 0%, #1a2a35 100%);
+        }
+
+        .-mode .lower-section h3 {
+            color: #25D366;
+        }
+
+        /* Video item list in lower section */
+        .video-item {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-thumb { width: 100%; height: 160px; object-fit: cover; display:block }
+
+        .video-meta { padding: 10px; display:flex; flex-direction:column; gap:8px }
+
+        .video-controls { display:flex; gap:10px; align-items:center; }
+
+        .video-controls button, .video-controls a {
+            background: #347;
+            color: #fff;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .video-controls button:hover, .video-controls a:hover { opacity: 0.95 }
+
+        .video-controls .count { background: rgba(255,255,255,0.12); color: #fff; padding:4px 8px; border-radius:999px }
+
+
+        /* Video gallery: three-poster layout (center elevated) */
+        .video-grid {
+            display: flex;
+            justify-content: center;
+            align-items: end;
+            gap: 28px;
+            margin-top: 28px;
+            perspective: 1200px;
+        }
+
+        .video-card {
+            position: relative;
+            width: 200px;
+            height: 320px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: linear-gradient(180deg, rgba(0, 150, 180, 0.1), rgba(0, 100, 150, 0.05));
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+            transition: transform 0.4s cubic-bezier(.2,.9,.3,1), box-shadow 0.4s, filter 0.4s;
+            transform-origin: center bottom;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0, 150, 180, 0.2);
+        }
+
+        .video-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 28px 56px rgba(0, 150, 180, 0.25);
+            filter: brightness(1.05);
+        }
+
+        /* larger center card */
+        .video-card.center {
+            width: 260px;
+            height: 380px;
+            transform: translateY(-14px) scale(1.03);
+            box-shadow: 0 24px 60px rgba(0, 150, 180, 0.3);
+            z-index: 6;
+            border: 2px solid rgba(0, 212, 255, 0.4);
+        }
+
+        .video-card.center:hover {
+            transform: translateY(-18px) scale(1.05);
+            box-shadow: 0 32px 80px rgba(0, 150, 180, 0.4);
+        }
+
+        .image-scroll {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            display: block;
+        }
+        .image-scroll img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Card content area (caption + divider + meta) sits over the lower portion */
+        .video-card .card-footer {
+            background: rgba(0,0,0,0.12); /* slight overlay to separate image */
+            padding: 8px 10px 12px;
+            box-sizing: border-box;
+        }
+
+        /* Make the caption area use a reddish background inside the card */
+        .video-card h4 {
+            margin: 0 0 8px 0;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: linear-gradient(180deg,#7a1f1f,#5a1313);
+            color: #fff;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        /* Horizontal divider and meta area for future details */
+        .card-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.12);
+            margin: 6px 0;
+        }
+
+        .card-meta {
+            min-height: 44px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 6px;
+        }
+
+        /* play button overlay */
+        .play-btn {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(180deg,#ff6b6b 0%,#ff5252 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 28px;
+            text-decoration: none;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+            border: 3px solid rgba(255,255,255,0.06);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .play-btn:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 0 16px 40px rgba(255, 107, 107, 0.35);
+        }
+
+        .play-btn svg { width:26px; height:26px; margin-left:4px }
+
+        /* caption overlay */
+        .video-card h4 {
+            position: absolute;
+            left: 8px;
+            right: 8px;
+            bottom: 12px;
+            margin: 0;
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.6));
+            color: #fff;
+            font-size: 1.02rem;
+            text-align: center;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+        }
+
+        /* subtle neon outline for center card */
+        .video-card.center::after{
+            content: '';
+            position: absolute; inset: 0; border-radius: 18px;
+            box-shadow: inset 0 0 0 4px rgba(0,255,204,0.06), 0 0 40px rgba(128,0,255,0.03);
+            pointer-events: none;
+        }
+
+        /* ------------------------------------------------------------------ */
+        /* --- SIDE-CARD TILT + IDLE ANIMATION --- */
+        /* Small tilt on the left/right cards to mimic angled posters */
+        .video-grid .video-card:not(.center) {
+            transform-origin: center bottom;
+            transition: transform 0.36s cubic-bezier(.2,.9,.3,1), box-shadow 0.36s;
+            will-change: transform;
+            animation: tiltIdle 6s ease-in-out infinite alternate;
+        }
+
+        /* Left card tilts slightly to the left */
+        .video-grid .video-card:first-child {
+            transform: perspective(1200px) rotateY(-12deg) translateY(0);
+            z-index: 4;
+        }
+
+        /* Right card tilts slightly to the right */
+        .video-grid .video-card:last-child {
+            transform: perspective(1200px) rotateY(12deg) translateY(0);
+            z-index: 4;
+        }
+
+        /* Pause idle animation and flatten tilt on hover for a cleaner play affordance */
+        .video-grid .video-card:not(.center):hover {
+            transform: perspective(1200px) rotateY(0deg) translateY(-8px) scale(1.02);
+            box-shadow: 0 24px 48px rgba(0,0,0,0.32);
+            animation-play-state: paused;
+        }
+
+        /* Gentle breathing between two tilt states for the side cards */
+        @keyframes tiltIdle {
+            from { transform: perspective(1200px) rotateY(-12deg); }
+            to   { transform: perspective(1200px) rotateY(-8deg); }
+        }
+
+        /* On mobile, disable tilt/animation for usability */
+        @media (max-width: 900px){
+            .video-grid .video-card:first-child,
+            .video-grid .video-card:last-child,
+            .video-grid .video-card:not(.center) {
+                transform: none !important;
+                animation: none !important;
+            }
+        }
+
+        @media (max-width: 900px){
+            .video-grid{flex-direction:column;align-items:center;gap:12px}
+            .video-card{width:94%;height:260px}
+            .video-card.center{width:98%;height:320px;transform:none}
+        }
+        /* Lower-section feed: stack cards vertically and style like a social feed */
+        #lowerVideoList {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        #lowerVideoList .video-item {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0, 150, 180, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        #lowerVideoList .video-item:hover {
+            box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+            transform: translateY(-4px);
+        }
+
+        #lowerVideoList .video-thumb {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            display: block;
+        }
+
+        #lowerVideoList .video-meta {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            color: #222;
+        }
+
+        #lowerVideoList .video-meta strong {
+            font-size: 1.05em;
+            color: #1a1a1a;
+        }
+
+        #lowerVideoList .meta-sub {
+            color: #666;
+            font-size: 13px;
+        }
+
+        /* tighter controls spacing */
+        #lowerVideoList .video-controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+
+        /* --- Facebook-like control styles (clean, standard) --- */
+        .fb-controls { display:flex; gap:8px; align-items:center; }
+        .fb-btn {
+            display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;cursor:pointer;font-weight:600;font-size:14px;border:1px solid transparent;background:transparent;color:#606770;
+        }
+        .fb-btn svg { width:18px;height:18px;display:block; }
+        .fb-btn .count { font-weight:700; margin-left:6px; color:inherit; }
+
+        .fb-like { color:#606770; }
+        .fb-like.active { color:#1877f2; border-color: rgba(24,119,242,0.12); background: rgba(24,119,242,0.06); }
+        .fb-comment { color:#606770; }
+        .fb-share { color:#4b4f56; }
+
+        .comment-box { margin-top:8px; display:none; gap:8px; align-items:flex-start; }
+        .comment-box.active { display:flex; flex-direction:column; }
+        .comment-box input[type="text"]{ padding:8px;border-radius:6px;border:1px solid #ccc; width:100%; }
+        .comment-box button.post-btn{ padding:8px 12px;border-radius:6px;background:#1877f2;color:#fff;border:none;cursor:pointer;font-weight:700 }
+        .comments-list { margin-top:8px; display:flex;flex-direction:column; gap:6px; }
+        .comments-list .comment-item{ background: #f1f1f1;padding:8px;border-radius:6px;font-size:13px }
+
+        /* neutral button look but colored icons via text color for each action */
+        #lowerVideoList .video-controls button,
+        #lowerVideoList .video-controls a {
+            background: transparent;
+            color: #347;
+            border: 1px solid rgba(0,0,0,0.06);
+            padding: 6px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        #lowerVideoList .like-btn { color: #e0245e; border-color: rgba(224,36,94,0.08); }
+        #lowerVideoList .share-btn { color: #1877f2; border-color: rgba(24,119,242,0.08); }
+        #lowerVideoList .comment-btn { color: #6b46c1; border-color: rgba(107,70,193,0.08); }
+        #lowerVideoList .download-btn { color: #16a34a; border-color: rgba(22,163,74,0.08); }
+
+        #lowerVideoList .video-controls button:hover,
+        #lowerVideoList .video-controls a:hover { background: rgba(0,0,0,0.02); }
+
+        #lowerVideoList .video-controls .count {
+            background: rgba(0,0,0,0.03);
+            color: inherit;
+            padding: 2px 6px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        @media (max-width:700px){
+            #lowerVideoList .video-thumb { height: 200px; }
+            #lowerVideoList .video-controls { gap: 6px; }
+        }
+        /* Simple Animation: images slide left and jump back */
+        .video-card:hover .image-scroll img:nth-child(1) { transform: translateX(0%); }
+        .video-card:hover .image-scroll img:nth-child(2) { transform: translateX(-100%); }
+        .video-card:hover .image-scroll img:nth-child(3) { transform: translateX(-200%); }
+
+        /* ------------------------------------------------------------------ */
+        /* --- CHAT AI BUTTON & MODAL --- */
+        /* ------------------------------------------------------------------ */
+        /* --- CHAT AI BUTTON --- */
+        /* ------------------------------------------------------------------ */
+        .chat-ai-btn {
+            position: fixed;
+            bottom: 140px;
+            right: 20px;
+            background: #007bff;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 4000;
+            transition: transform 0.2s;
+        }
+        .chat-ai-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-modal {
+            position: fixed;
+            bottom: 200px;
+            right: 20px;
+            width: 350px;
+            max-height: 500px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 5000;
+            overflow: hidden;
+        }
+
+        .chat-modal-content {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .chat-header {
+            background: #007bff;
+            color: white;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h4 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .close-chat {
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+            max-height: 350px;
+            background: #f8f9fa;
+        }
+
+        .chat-message {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            max-width: 80%;
+        }
+
+        .chat-message.user {
+            background: #007bff;
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .chat-message.bot {
+            background: #e9ecef;
+            color: #333;
+        }
+
+        .chat-input-container {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #ddd;
+            background: white;
+        }
+
+        .chat-input-container input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        .chat-input-container button {
+            margin-left: 8px;
+            padding: 8px 16px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .chat-input-container button:hover {
+            background: #0056b3;
+        }
+
+        /* ------------------------------------------------------------------ */
+        /* --- WHATSAPP BUTTON --- */
+        /* ------------------------------------------------------------------ */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            font-size: 24px;
+            text-decoration: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 4000;
+            transition: transform 0.2s;
+        }
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* ------------------------------------------------------------------ */
+        /* --- SETTINGS BUTTON --- */
+        /* ------------------------------------------------------------------ */
+        .settings-btn {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            background: #FF6B6B;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            font-size: 24px;
+            text-decoration: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 4000;
+            transition: transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .settings-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* ------------------------------------------------------------------ */
+        /* --- ALL-VIDEOS LIST STYLES --- */
+        /* ------------------------------------------------------------------ */
+        .all-videos { margin-top: 18px; }
+        .video-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-top: 8px;
+        }
+        .list-card {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            background: #111;
+            color: #fff;
+            padding: 8px;
+            border-radius: 10px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+        }
+        .list-card .thumb { width: 120px; height: 70px; flex: 0 0 120px; overflow: hidden; border-radius: 8px; }
+        .list-card .thumb img { width:100%; height:100%; object-fit:cover; display:block }
+        .list-card .meta { font-size: 14px; }
+        .list-card .meta-sub { font-size: 12px; color: rgba(255,255,255,0.7); margin-top:4px }
+
+        @media (max-width: 700px){
+            .video-list { grid-template-columns: 1fr; }
+        }
+
+        /* ------------------------------------------------------------------ */
+        /* --- FOOTER --- */
+        /* ------------------------------------------------------------------ */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #222 100%);
+            color: #aaa;
+            margin-top: auto;
+            border-top: 1px solid rgba(0, 150, 180, 0.1);
+            font-size: 14px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        .-mode footer {
+            background: linear-gradient(135deg, #0B141A 0%, #162635 100%);
+            color: #25D366;
+            border-top-color: rgba(37, 211, 102, 0.1);
+        }
+
+        /* ------------------------------------------------------------------ */
+        /* --- RESPONSIVENESS (Mobile Optimizations) --- */
+        /* ------------------------------------------------------------------ */
+        @media (max-width: 1200px) {
+            .container {
+                margin: 20px;
+                gap: 20px;
+            }
+
+            .sidebar {
+                width: 28%;
+                top: 80px;
+            }
+
+            .content {
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .nav-container .nav-item {
+                display: none;
+            }
+            .container {
+                flex-direction: column;
+                margin: 15px;
+                gap: 15px;
+            }
+            .sidebar, .content {
+                width: 100%;
+                order: 2;
+            }
+            .content {
+                order: 1;
+            }
+            .logo {
+                font-size: 2em;
+            }
+            .hamburger-icon {
+                display: flex;
+            }
+
+            .sidebar {
+                position: sticky;
+                top: 60px;
+                width: 100%;
+            }
+
+            .top-section,
+            .lower-section {
+                padding: 18px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 10px;
+                gap: 10px;
+            }
+
+            .top-section,
+            .lower-section {
+                padding: 14px;
+            }
+
+            .top-section h2 {
+                font-size: 1.3em;
+            }
+
+            .sidebar {
+                padding: 12px;
+            }
+
+            .sidebar h3 {
+                font-size: 0.9em;
+                margin-top: 16px;
+            }
+
+            .nav-container {
+                padding: 10px 16px;
+            }
+
+            #lowerVideoList .video-thumb {
+                height: 180px;
+            }
+
+            .logo {
+                font-size: 1.6em;
+            }
+        }
+
+        /* ------------------------------------------------------------------ */
+        /* --- WELCOME INTRO OVERLAY STYLES --- */
+        /* ------------------------------------------------------------------ */
+        .intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a4d5c 0%, #0d3a52 35%, #1a2e4a 70%, #0b1f35 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 1;
+            animation: introFadeIn 0.8s ease-out;
+            overflow: hidden;
+        }
+
+        .intro-overlay.hidden {
+            animation: introFadeOut 0.8s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes introFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes introFadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        /* Decorative background circles */
+        .intro-bg-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 150, 180, 0.15), transparent);
+            filter: blur(40px);
+        }
+
+        .circle-1 {
+            width: 400px;
+            height: 400px;
+            bottom: -100px;
+            left: -50px;
+            animation: floatCircle1 8s ease-in-out infinite;
+        }
+
+        .circle-2 {
+            width: 300px;
+            height: 300px;
+            bottom: 50px;
+            left: 100px;
+            animation: floatCircle2 10s ease-in-out infinite;
+            background: radial-gradient(circle, rgba(0, 200, 150, 0.1), transparent);
+        }
+
+        .circle-3 {
+            width: 250px;
+            height: 250px;
+            bottom: 150px;
+            left: 30px;
+            animation: floatCircle3 12s ease-in-out infinite;
+            background: radial-gradient(circle, rgba(0, 100, 200, 0.08), transparent);
+        }
+
+        @keyframes floatCircle1 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-30px, -30px); }
+        }
+
+        @keyframes floatCircle2 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(20px, 20px); }
+        }
+
+        @keyframes floatCircle3 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-20px, 30px); }
+        }
+
+        .intro-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1400px;
+            width: 100%;
+            padding: 60px 80px;
+            gap: 80px;
+            animation: introSlideUp 0.8s ease-out 0.2s backwards;
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes introSlideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .intro-left {
+            flex: 0 1 500px;
+            animation: introLeftSlide 0.8s ease-out 0.3s backwards;
+            z-index: 2;
+        }
+
+        @keyframes introLeftSlide {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .intro-welcome-text {
+            font-size: 1.1em;
+            color: #a8d8e8;
+            margin: 0 0 8px 0;
+            font-weight: 400;
+            letter-spacing: 1px;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .intro-title {
+            font-size: 4.5em;
+            font-weight: 900;
+            margin: 0 0 20px 0;
+            letter-spacing: 4px;
+            line-height: 1.1;
+            animation: fadeInUp 0.8s ease-out 0.5s backwards;
+        }
+
+        .cs-text {
+            background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+        }
+
+        .dream-text {
+            color: #f0f0f0;
+            display: inline-block;
+        }
+
+        .intro-subtitle {
+            font-size: 1.15em;
+            color: #d0d0d0;
+            margin: 0 0 40px 0;
+            line-height: 1.7;
+            font-weight: 300;
+            max-width: 500px;
+            animation: fadeInUp 0.8s ease-out 0.6s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .intro-btn {
+            padding: 13px 36px;
+            border: 2px solid rgba(168, 216, 232, 0.5);
+            border-radius: 50px;
+            font-size: 1em;
+            font-weight: 600;
+            color: #a8d8e8;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            text-transform: capitalize;
+            box-shadow: 0 0 20px rgba(0, 150, 180, 0.15);
+            animation: fadeInUp 0.8s ease-out 0.7s backwards;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .intro-btn:hover {
+            background: rgba(0, 150, 180, 0.15);
+            border-color: rgba(168, 216, 232, 0.8);
+            box-shadow: 0 0 30px rgba(0, 150, 180, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .intro-right {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: introRightSlide 0.8s ease-out 0.4s backwards;
+            min-height: 500px;
+        }
+
+        @keyframes introRightSlide {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .hero-card {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, rgba(15, 50, 80, 0.6) 0%, rgba(30, 70, 100, 0.5) 100%);
+            border-radius: 24px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid rgba(0, 150, 180, 0.2);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: floatCard 4s ease-in-out infinite;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .hero-card-glow {
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            background: radial-gradient(circle at center, rgba(0, 212, 255, 0.1), transparent);
+            pointer-events: none;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: drop-shadow(0 0 30px rgba(0, 150, 180, 0.2));
+            animation: floatImage 5s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+            transform: scale(1.08);
+        }
+
+        @keyframes floatImage {
+            0%, 100% { transform: scale(1.08) translateY(0px); }
+            50% { transform: scale(1.08) translateY(-15px); }
+        }
+
+        /* Dark mode intro adjustments */
+        .-mode .intro-overlay {
+            background: linear-gradient(135deg, #0B141A 0%, #1a2a35 35%, #162635 70%, #0d1821 100%);
+        }
+
+        .-mode .intro-welcome-text {
+            color: #25D366;
+        }
+
+        .-mode .cs-text {
+            background: linear-gradient(135deg, #25D366 0%, #1aa857 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .-mode .intro-btn {
+            color: #25D366;
+            border-color: rgba(37, 211, 102, 0.5);
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.1);
+        }
+
+        .-mode .intro-btn:hover {
+            background: rgba(37, 211, 102, 0.15);
+            border-color: rgba(37, 211, 102, 0.8);
+            box-shadow: 0 0 30px rgba(37, 211, 102, 0.25);
+        }
+
+        /* Skip button styling */
+        .intro-skip-btn {
+            margin-left: 20px;
+            padding: 13px 24px;
+            border: 2px solid rgba(168, 216, 232, 0.3);
+            border-radius: 50px;
+            font-size: 0.95em;
+            font-weight: 600;
+            color: #a8d8e8;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            text-transform: capitalize;
+            box-shadow: 0 0 15px rgba(0, 150, 180, 0.08);
+            animation: fadeInUp 0.8s ease-out 0.8s backwards;
+        }
+
+        .intro-skip-btn:hover {
+            background: rgba(168, 216, 232, 0.08);
+            border-color: rgba(168, 216, 232, 0.6);
+            box-shadow: 0 0 20px rgba(0, 150, 180, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .-mode .intro-skip-btn {
+            color: #25D366;
+            border-color: rgba(37, 211, 102, 0.3);
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.08);
+        }
+
+        .-mode .intro-skip-btn:hover {
+            background: rgba(37, 211, 102, 0.08);
+            border-color: rgba(37, 211, 102, 0.6);
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.15);
+        }
+
+        /* Signed-in message styling */
+        .intro-signin-message {
+            padding: 16px 20px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(0, 150, 180, 0.1));
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            font-size: 1.1em;
+            color: #00d4ff;
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: 0.5px;
+            display: none;
+            animation: slideInMessage 0.6s ease-out forwards;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .intro-signin-message:hover {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.25), rgba(0, 150, 180, 0.2));
+            border-color: rgba(0, 212, 255, 0.6);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .intro-signin-message.show {
+            display: block;
+        }
+
+        @keyframes slideInMessage {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .-mode .intro-signin-message {
+            background: linear-gradient(135deg, rgba(37, 211, 102, 0.15), rgba(37, 211, 102, 0.1));
+            border-color: rgba(37, 211, 102, 0.3);
+            color: #25D366;
+        }
+
+        .-mode .intro-signin-message:hover {
+            background: linear-gradient(135deg, rgba(37, 211, 102, 0.25), rgba(37, 211, 102, 0.2));
+            border-color: rgba(37, 211, 102, 0.6);
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .-mode .hero-card-glow {
+            background: radial-gradient(circle at center, rgba(37, 211, 102, 0.1), transparent);
+        }
+
+        .-mode .hero-image {
+            filter: drop-shadow(0 0 30px rgba(37, 211, 102, 0.15));
+        }
+
+        /* Responsive intro */
+        @media (max-width: 1200px) {
+            .intro-container {
+                gap: 50px;
+                padding: 50px 60px;
+            }
+
+            .intro-title {
+                font-size: 3.5em;
+            }
+
+            .intro-left {
+                flex: 0 1 450px;
+            }
+
+            .hero-card {
+                max-width: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .intro-container {
+                flex-direction: column;
+                padding: 40px 20px;
+                gap: 40px;
+                justify-content: center;
+            }
+
+            .intro-left {
+                flex: 1;
+                width: 100%;
+            }
+
+            .intro-title {
+                font-size: 2.5em;
+                letter-spacing: 2px;
+            }
+
+            .intro-welcome-text {
+                font-size: 1em;
+            }
+
+            .intro-subtitle {
+                font-size: 1em;
+                margin-bottom: 30px;
+            }
+
+            .intro-right {
+                width: 100%;
+                min-height: 350px;
+            }
+
+            .hero-card {
+                max-width: 100%;
+                max-width: 350px;
+            }
+
+            .bg-circle {
+                filter: blur(50px);
+                opacity: 0.5;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .intro-container {
+                padding: 30px 15px;
+                gap: 20px;
+            }
+
+            .intro-title {
+                font-size: 2em;
+            }
+
+            .intro-subtitle {
+                font-size: 0.95em;
+            }
+
+            .intro-btn {
+                padding: 11px 28px;
+                font-size: 0.95em;
+            }
+
+            .hero-card {
+                max-width: 280px;
+                padding: 15px;
+            }
+        }
+
+        /* ------------------------------------------------------------------ */
+        /* --- LOADING OVERLAY STYLES --- */
+        /* ------------------------------------------------------------------ */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease-out;
+        }
+
+        .loading-overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .loading-spinner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .spinner {
+            width: 80px;
+            height: 80px;
+            border: 6px solid rgba(255, 255, 255, 0.2);
+            border-top: 6px solid #00d4ff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: #00d4ff;
+            font-size: 1.2em;
+            font-weight: 600;
+            letter-spacing: 2px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .-mode .loading-overlay {
+            background: #0B141A;
+        }
+
+        .-mode .spinner {
+            border-top-color: #25D366;
+        }
+
+        .-mode .loading-text {
+            color: #25D366;
+        }
+
+        /* ------------------------------------------------------------------ */
+        /* --- ANIMATED DOWNLOAD BUTTON STYLES --- */
+        /* ------------------------------------------------------------------ */
+        .animated-download-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            outline: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .animated-download-btn svg {
+            width: 24px;
+            height: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .download-circle-outline {
+            fill: none;
+            stroke: #00f3ff;
+            stroke-width: 2;
+            transition: stroke 0.4s;
+        }
+
+        .download-main-color {
+            stroke: #00f3ff;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            transition: all 0.5s ease;
+        }
+
+        #download-parachute-top {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .animated-download-btn.downloading .download-arrow-line {
+            opacity: 0;
+        }
+
+        .animated-download-btn.downloading #download-parachute-top {
+            opacity: 1;
+            transform: translateY(0);
+            animation: downloadParachuteFloat 1.8s infinite ease-in-out;
+        }
+
+        @keyframes downloadParachuteFloat {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-8px) translateX(2px); }
+        }
+
+        .download-progress-box {
+            position: absolute;
+            margin-top: 30px;
+            text-align: center;
+            width: 150px;
+            visibility: hidden;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px;
+            border-radius: 5px;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+        }
+
+        .download-progress-box.visible {
+            visibility: visible;
+        }
+
+        .download-bar {
+            width: 100%;
+            height: 3px;
+            background: #222;
+            border-radius: 2px;
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+
+        .download-fill {
+            width: 0%;
+            height: 100%;
+            background: #00f3ff;
+            box-shadow: 0 0 10px #00f3ff;
+        }
+
+        .download-status-txt {
+            color: #00f3ff;
+            font-size: 12px;
+        }
+
+        .download-complete-msg {
+            color: #00ff88;
+            font-weight: bold;
+            display: none;
+            margin-bottom: 5px;
+            font-size: 12px;
+        }
+
+        .animated-download-btn.finished .download-main-color {
+            stroke: #00ff88;
+        }
+
+        .-mode .download-circle-outline {
+            stroke: #25D366;
+        }
+
+        .-mode .download-main-color {
+            stroke: #25D366;
+        }
+
+        .-mode .download-fill {
+            background: #25D366;
+            box-shadow: 0 0 10px #25D366;
+        }
+
+        .-mode .download-status-txt {
+            color: #25D366;
+        }
+
+        .-mode .download-progress-box {
+            background: rgba(11, 20, 26, 0.9);
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-text" data-en="Welcome to CS DREAM - Technology, Coding & Hack tricks"
+        data-rw="Murakaza neza kuri CS DREAM - Ikoranabuhanga, Coding & Hack tricks"
+        data-fr="Bienvenue à CS DREAM - Technologie, Codage & Astuces"
+        data-lg="Tukusanyire ku CS DREAM - Technology, Coding & Hack tricks">
+        Yija kurungi ahari Cs Dream-ekeoranabuhanga,coding & Hacking tricks
+        Welcome to CS DREAM - Technology, Coding & Hack tricks
+    </div>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">CS DREAM</div>
+            <select id="languageSelect">
+                <option value="en">English</option>
+                <option value="rw">Kinyarwanda</option>
+                <option value="fr">French</option>
+                <option value="lg">Luganda</option>
+                <option value="lk">Lukiga</option>
+            </select>
+            <input type="text" id="searchInput" placeholder="Search videos..." data-en="Search videos..." data-rw="Shakisha videwo..." data-fr="Rechercher des vidéos..." data-lg="Sanga Video...">
+            <div class="-mode-switch">
+                <label class="switch"><input type="checkbox" id="ModeToggle"><span class="slider round"></span></label>
+                <span data-en=" Mode" data-rw=" Mode" data-fr="Mode Sombre" data-lg=" Mode"> Mode</span>
+            </div>
+            <div id="hamburgerBtn" class="hamburger-icon">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+
+            <div class="nav-right" id="authLinks">
+                <a id="loginLink" href="login.html" data-en="Login" data-rw="Kwinjira" data-fr="Connexion" data-lg="Login">Login</a>
+                <a id="signupLink" href="register.html" data-en="Sign Up" data-rw="Kwiyandikisha" data-fr="S'inscrire" data-lg="Sign Up">Sign Up</a>
+            </div>
+            
+            <div class="user-profile-widget hidden" id="userWidget" tabindex="0" aria-haspopup="true" aria-expanded="false">
+                <div class="profile-pic">
+                    <img id="navProfilePic" src="https://via.placeholder.com/30/00ffff/000000?text=U" alt="Profile">
+                </div>
+                <span id="navUsername">Guest</span>
+                <div class="user-menu" id="userMenu" role="menu" aria-hidden="true">
+                    <a href="setting.html" id="navProfileSettings" role="menuitem">Settings</a>
+                    <a href="#" id="navLogout" role="menuitem">Logout</a>
+                </div>
+            </div>
+            
+        </div>
+
+        <nav class="nav-container" aria-label="Main navigation">
+            <div class="nav-item"><a href="#" id="homeNav" data-en="Home" data-rw="Ahabanza" data-fr="Accueil" data-lg="Oludda">Home</a></div>
+            <div class="nav-item">
+                <a href="news-section.html" data-en="News ▾" data-rw="Amakuru ▾" data-fr="Actualités ▾" data-lg="Amakuru ▾">News ▾</a>
+                <div class="dropdown">
+                    <a href="news-section.html?category=school" data-en="School News" data-rw="Amakuru y'Ishuri" data-fr="Actualités Scolaires" data-lg="Amakuru y'Ishuri">School News</a>
+                    <a href="news-section.html?category=sports" data-en="Sports" data-rw="Imikino" data-fr="Sports" data-lg="Imikino">Sports</a>
+                    <a href="news-section.html?category=entertainment" data-en="Entertainment" data-rw="Imidushi" data-fr="Divertissement" data-lg="Imidushi">Entertainment</a>
+                </div>
+            </div>
+            <div class="nav-item">
+                <a href="#" data-en="Hack tricks ▾" data-rw="Ubuhanga ▾" data-fr="Astuces ▾" data-lg="Hack tricks ▾">Hack tricks ▾</a>
+                <div class="dropdown">
+                    <a href="hack tricks.html" data-en="Telephone" data-rw="Telefoni" data-fr="Téléphone" data-lg="Telephone">Telephone</a>
+                    <a href="hack tricks.html" data-en="Applications" data-rw="Porogaramu" data-fr="Applications" data-lg="Applications">Applications</a>
+                    <a href="hack tricks.html" data-en="Computer tricks" data-rw="Ubuhanga bwa mudasobwa" data-fr="Astuces informatiques" data-lg="Computer tricks">Computer tricks</a>
+                    <a href="hack tricks.html" data-en="All Combined" data-rw="Ubuhanga bwa mudasobwa" data-fr="Astuces informatiques" data-lg="Computer tricks">all Combined</a>
+                </div>
+            </div>
+            <div class="nav-item">
+                <a href="coding.html" data-en="Coding ▾" data-rw="Kwandika ▾" data-fr="Codage ▾" data-lg="Coding ▾">Coding ▾</a>
+                <div class="dropdown">
+                    <a href="coding.html" data-en="C++" data-rw="C++" data-fr="C++" data-lg="C++">C++</a>
+                    <a href="coding.html" data-en="HTML" data-rw="HTML" data-fr="HTML" data-lg="HTML">HTML</a>
+                    <a href="coding.html" data-en="CSS" data-rw="CSS" data-fr="CSS" data-lg="CSS">CSS</a>
+                    <a href="coding.html" data-en="HTML5/4" data-rw="HTML5/4" data-fr="HTML5/4" data-lg="HTML5/4">HTML5/4</a>
+                    <a href="coding.html" data-en="HTML and CSS" data-rw="HTML na CSS" data-fr="HTML et CSS" data-lg="HTML and CSS">HTML and CSS</a>
+                    <a href="coding.html" data-en="JAVA" data-rw="JAVA" data-fr="JAVA" data-lg="JAVA">JAVA</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="sidebar-menu" id="sidebarMenu" aria-hidden="true">
+        <span class="close-btn" id="closeBtn">✖</span>
+        <a href="home.html" data-en="Home" data-rw="Ahabanza" data-fr="Accueil" data-lg="Oludda">🏠 Home</a>
+
+        <div class="sidebar-item">
+            <a href="news-section.html" class="sidebar-toggle" data-en="News ▾" data-rw="Amakuru ▾" data-fr="Actualités ▾" data-lg="Amakuru ▾">News ▾</a>
+            <div class="sidebar-submenu">
+                <a href="news-section.html?category=school" data-en="School News" data-rw="Amakuru y'Ishuri" data-fr="Actualités Scolaires" data-lg="Amakuru y'Ishuri">School News</a>
+                <a href="news-section.html?category=sports" data-en="Sports" data-rw="Imikino" data-fr="Sports" data-lg="Imikino">Sports</a>
+                <a href="news-section.html?category=entertainment" data-en="Entertainment" data-rw="Imidushi" data-fr="Divertissement" data-lg="Imidushi">Entertainment</a>
+            </div>
+        </div>
+
+        <div class="sidebar-item">
+            <a href="#" class="sidebar-toggle" data-en="Hack tricks ▾" data-rw="Ubuhanga ▾" data-fr="Astuces ▾" data-lg="Hack tricks ▾">Hack tricks ▾</a>
+            <div class="sidebar-submenu">
+                <a href="#" data-en="Telephone" data-rw="Telefoni" data-fr="Téléphone" data-lg="Telephone">Telephone</a>
+                <a href="#" data-en="Applications" data-rw="Porogaramu" data-fr="Applications" data-lg="Applications">Applications</a>
+                <a href="#" data-en="Computer tricks" data-rw="Ubuhanga bwa mudasobwa" data-fr="Astuces informatiques" data-lg="Computer tricks">Computer tricks</a>
+            </div>
+        </div>
+
+        <div class="sidebar-item">
+            <a href="coding.html" class="sidebar-toggle" data-en="Coding ▾" data-rw="Kwandika ▾" data-fr="Codage ▾" data-lg="Coding ▾">Coding ▾</a>
+            <div class="sidebar-submenu">
+                <a href="coding.html" data-en="C++" data-rw="C++" data-fr="C++" data-lg="C++">C++</a>
+                <a href="coding.html" data-en="HTML" data-rw="HTML" data-fr="HTML" data-lg="HTML">HTML</a>
+                <a href="coding.html" data-en="CSS" data-rw="CSS" data-fr="CSS" data-lg="CSS">CSS</a>
+                <a href="coding.html" data-en="HTML5" data-rw="HTML5" data-fr="HTML5" data-lg="HTML5">HTML5</a>
+                <a href="coding.html" data-en="HTML and CSS" data-rw="HTML na CSS" data-fr="HTML et CSS" data-lg="HTML and CSS">HTML and CSS</a>
+                <a href="coding.html" data-en="JAVA" data-rw="JAVA" data-fr="JAVA" data-lg="JAVA">JAVA</a>
+            </div>
+        </div>
+
+        <a href="about.html" data-en="About" data-rw="Ibyerekeye" data-fr="À propos" data-lg="About">About</a>
+        <a href="service.html" data-en="Services" data-rw="Serivisi" data-fr="Services" data-lg="Services">Services</a>
+        <a href="contact.html" data-en="Contact" data-rw="Hamagara" data-fr="Contact" data-lg="Contact">Contact</a>
+
+        <h3 style="color:#ffdd57;padding:10px 20px;margin:0;" data-en="Search" data-rw="Shakisha" data-fr="Rechercher" data-lg="Sanga">Search</h3>
+        <input type="text" id="sidebarSearch" placeholder="Search..." style="margin:10px;padding:5px;width:90%;border-radius:5px;border:1px solid #ccc;"
+            data-en="Search..." data-rw="Shakisha..." data-fr="Rechercher..." data-lg="Sanga...">
+
+        <h3 style="color:#ffdd57;padding:10px 20px;margin:0;" data-en="Connect" data-rw="Huhuza" data-fr="Connecter" data-lg="Connect">Connect</h3>
+        <a href="https://wa.me/250795647344" target="_blank" data-en="WhatsApp" data-rw="WhatsApp" data-fr="WhatsApp" data-lg="WhatsApp">WhatsApp</a>
+        <a href="mailto:irumvakevin@19gmail.com" data-en="Email" data-rw="Email" data-fr="Email" data-lg="Email">Email</a>
+        <a href="#" data-en="YouTube" data-rw="YouTube" data-fr="YouTube" data-lg="YouTube">YouTube</a>
+        <a href="#" data-en="Facebook" data-rw="Facebook" data-fr="Facebook" data-lg="Facebook">Facebook</a>
+    </div>
+
+    <!-- LOADING OVERLAY -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <div class="loading-text">LOADING...</div>
+        </div>
+    </div>
+
+    <!-- WELCOME INTRO OVERLAY -->
+    <div id="introOverlay" class="intro-overlay">
+        <!-- Decorative background circles (bottom-left) -->
+        <div class="intro-bg-shapes">
+            <div class="bg-circle circle-1"></div>
+            <div class="bg-circle circle-2"></div>
+            <div class="bg-circle circle-3"></div>
+        </div>
+
+        <div class="intro-container">
+            <!-- Left Content -->
+            <div class="intro-left">
+                <p class="intro-welcome-text" data-en="Welcome to our" data-rw="Murakaza neza kuri" data-fr="Bienvenue à notre">Welcome to our</p>
+                <h1 class="intro-title" data-en="CS DREAM" data-rw="CS DREAM" data-fr="CS DREAM">
+                    <span class="cs-text">CS</span>
+                    <span class="dream-text">DREAM</span>
+                </h1>
+                <p class="intro-subtitle" data-en="Discover videos, tutorials and creative ideas — crafted for curious minds." data-rw="Getera videwo, amahigiro n'ibitekerezo bisigura — biteguwe kubuntu bivugwa ubwenge." data-fr="Découvrez des vidéos, des tutoriels et des idées créatives — conçues pour les esprits curieux.">Discover videos, tutorials and creative ideas — crafted for curious minds.</p>
+                <div style="display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 500px;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <a href="register.html" class="intro-btn" data-en="Sign Up" data-rw="Kwiyandikisha" data-fr="S'inscrire">
+                            Sign Up
+                        </a>
+                        <button class="intro-skip-btn" id="introSkipBtn" data-en="Skip" data-rw="Kurengana" data-fr="Passer">
+                            Skip
+                        </button>
+                    </div>
+                    <button class="intro-signin-message" id="introSigninMessage" data-en="You have already signed in" data-rw="Wiyandikiye" data-fr="Vous êtes déjà connecté">
+                        ✓ You have already signed in. Click here to continue.
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Content - Hero Card -->
+            <div class="intro-right">
+                <div class="hero-card">
+                    <img src="images/cs dream.png" alt="CS DREAM Illustration" class="hero-image">
+                    <div class="hero-card-glow"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="mainContainer">
+        <aside class="sidebar" id="mainSidebar">
+            <div class="user-sidebar-profile hidden" id="sidebarProfile">
+                <div class="profile-pic profile-pic-lg">
+                    <img id="sidebarProfilePic" src="https://via.placeholder.com/100/00ffff/000000?text=U" alt="Profile">
+                </div>
+                <h4 id="sidebarUsername">User Name</h4>
+                <p style="font-size:12px;color:#770;">Member since Today</p>
+                <input type="file" id="photoUpload" accept="image/*" class="hidden">
+                <button id="uploadBtn" data-en="Upload Photo" data-rw="Shyiraho Ifoto" data-fr="Télécharger Photo" data-lg="Upload Photo">Upload Photo</button>
+            </div>
+            <!-- Visible Quick Links: About / Services / Contact -->
+            <div style="margin:14px 0;padding:12px;background:linear-gradient(180deg, rgba(255,237,213,0.12), rgba(255,255,255,0.02));border-radius:8px;">
+                <h3 data-en="Quick Links" data-rw="Amakuru yihuse" data-fr="Liens Rapides" data-lg="Quick Links">🔗 Quick Links</h3>
+                <ul style="margin:8px 0 0 12px; padding:0; list-style:disc;">
+                    <li style="margin:6px 0;"><a href="about.html" data-en="About" data-rw="Ibyerekeye">About</a></li>
+                    <li style="margin:6px 0;"><a href="service.html" data-en="Services" data-rw="Serivisi">Services</a></li>
+                    <li style="margin:6px 0;"><a href="contact.html" data-en="Contact" data-rw="Hamagara">Contact</a></li>
+                    <li style="margin:6px 0;"><a href="setting.html" data-en="setting" data-rw="Ikanika">Settings</a></li>
+                </ul>
+            </div>
+            <h3 data-en="Trending Videos" data-rw="Videwo Zikunzwe" data-fr="Vidéos Tendance" data-lg="Trending Videos">🔥 Trending Videos</h3>
+            <ul>
+                <li><a href="news-section.html" data-en="Football Highlights" data-rw="Ibikorwa by'Umupira" data-fr="Résumé Football" data-lg="Football Highlights">Football Highlights</a></li>
+                <li><a href="hack tricks.html" data-en="C++ Beginner Tutorial" data-rw="Tutorial ya C++" data-fr="Tutoriel C++ Débutant" data-lg="C++ Beginner Tutorial">C++ Beginner Tutorial</a></li>
+                <li><a href="hack tricks.html" data-en="Top Mobile,P Hack Tricks" data-rw="Ubuhanga bwa Mobile" data-fr="Top Astuces Mobile" data-lg="Top Mobile Hack Tricks">Top Mobile Hack Tricks</a></li>
+                <li><a href="news-section.html" data-en="Music Video of the Week" data-rw="Videwo y'indirimbo" data-fr="Clip de la semaine" data-lg="Music Video of the Week">Music Video of the Week</a></li>
+                <li><a href="news-section.html" data-en="Basketball Highlights" data-rw="Basketball Highlights" data-fr="Basketball Highlights" data-lg="Basketball Highlights">Basketball Highlights</a></li>
+            </ul>
+
+            <h3 data-en="Recommended" data-rw="Byemejwe" data-fr="Recommandé" data-lg="Recommended">⭐ Recommended</h3>
+            <ul>
+                <li><a href="#" data-en="Video of the Day" data-rw="Videwo y'umunsi" data-fr="Vidéo du jour" data-lg="Video of the Day">Video of the Day</a></li>
+                <li><a href="#" data-en="Editor’s Choice" data-rw="Ihitamo ry'umwanditsi" data-fr="Choix de l'éditeur" data-lg="Editor’s Choice">Editor’s Choice</a></li>
+                <li><a href="#" data-en="Most Liked Video" data-rw="Videwo ikunzwe cyane" data-fr="Vidéo la plus aimée" data-lg="Most Liked Video">Most Liked Video</a></li>
+            </ul>
+
+            <h3 data-en="Quick Actions" data-rw="Ibikorwa Byihuse" data-fr="Actions Rapides" data-lg="Quick Actions">⚡ Quick Actions</h3>
+            <ul>
+                <li><a href="#" data-en="Watch Now" data-rw="Reba Ubu" data-fr="Regarder Maintenant" data-lg="Watch Now">Watch Now</a></li>
+                <li><a href="#" data-en="Learn Coding Today" data-rw="Menya Coding Uyu munsi" data-fr="Apprendre le codage aujourd'hui" data-lg="Learn Coding Today">Learn Coding Today</a></li>
+                <li><a href="#" data-en="Download Hack Trick" data-rw="Kuramo Ubuhanga" data-fr="Télécharger Astuce" data-lg="Download Hack Trick">Download Hack Trick</a></li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <section class="top-section">
+                <h2 data-en="New Aploaded" data-rw="Ibyerekeye Video" data-fr="Galerie Vidéo" data-lg="Obuzannyo bwa Video">New Videos</h2>
+                <div class="video-grid">
+                    <a href="video-player.html?video=football-highlights" class="video-card" data-title="Sport" style="text-decoration: none; color: inherit;">
+                        <div class="image-scroll">
+                            <img src="images/real madrid.png" alt="News">
+                        </div>
+                        <div class="play-btn" aria-label="Play Sport video">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7-11-7z" fill="#fff"></path></svg>
+                        </div>
+                        <div class="card-footer">
+                            <h4 data-en="Sport" data-rw="Amakuru" data-fr="news" data-lg="Sport">News</h4>
+                            <div class="card-divider"></div>
+                            <div class="card-meta" aria-hidden="true">48K views • 2 weeks ago</div>
+                        </div>
+                    </a>
+
+                    <a href="video-player.html?video=hack-tricks" class="video-card center" data-title="Hack tricks" style="text-decoration: none; color: inherit;">
+                        <div class="image-scroll">
+                            <img src="images/top3.png" alt="Hacking Tricks">
+                        </div>
+                        <div class="play-btn" aria-label="Play Hack tricks video">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7-11-7z" fill="#fff"></path></svg>
+                        </div>
+                        <div class="card-footer">
+                            <h4 data-en="Hack tricks" data-rw="Ubuhanga" data-fr="Astuces" data-lg="Hack tricks">Hacking Tricks</h4>
+                            <div class="card-divider"></div>
+                            <div class="card-meta" aria-hidden="true">62K views • 10 days ago</div>
+                        </div>
+                    </a>
+
+                    <a href="video-player.html?video=advanced-coding" class="video-card" data-title="Coding" style="text-decoration: none; color: inherit;">
+                        <div class="image-scroll">
+                            <img src="images/kase.png" alt="Advanced Coding">
+                        </div>
+                        <div class="play-btn" aria-label="Play Coding video">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7-11-7z" fill="#fff"></path></svg>
+                        </div>
+                        <div class="card-footer">
+                            <h4 data-en="Coding" data-rw="Kwandika" data-fr="Codage" data-lg="Coding">Advanced Coding Techniques</h4>
+                            <div class="card-divider"></div>
+                            <div class="card-meta" aria-hidden="true">35K views • 1 week ago</div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <section class="lower-section" aria-label="Videos with controls">
+                <h3>Videos</h3>
+                <div class="video-list" id="lowerVideoList">
+                    <article class="video-item">
+                        <a href="video-player.html?video=sport-highlights" class="thumb-link" style="display:block;position:relative;text-decoration:none;color:inherit;">
+                            <img class="video-thumb" src="images/real madrid.png" alt="sport-thumb">
+                            <div class="play-btn" aria-label="Play Sport video" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7-11-7z" fill="#fff"></path></svg>
+                            </div>
+                        </a>
+                        <div class="video-meta">
+                            <strong>Sport Highlights</strong>
+                            <div class="meta-sub">Uploader • 2 days ago • 4:32</div>
+                            <div class="video-controls">
+                                        <div class="fb-controls">
+                                            <button class="fb-btn fb-like" aria-pressed="false" data-count="122">
+                                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 21V11H5V7c0-1.1.9-2 2-2h3V2l4 4h3c.55 0 1 .45 1 1v8c0 1.1-.9 2-2 2h-6z"></path></svg>
+                                                <span class="label">Like</span>
+                                                <span class="count">122</span>
+                                            </button>
+                                            <button class="fb-btn fb-comment" data-action="toggle-comment">
+                                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 6h-2v9H7l-4 4V6c0-1.1.9-2 2-2h16c.55 0 1 .45 1 1v1z"></path></svg>
+                                                <span class="label">Comment</span>
+                                            </button>
+                                            <button class="fb-btn fb-share" data-action="share">
+                                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7a3.3 3.3 0 000-1.39l7.05-4.11A2.99 2.99 0 0018 7.91c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .22.03.43.09.63L7.04 8.74C6.5 8.28 5.8 8 5 8c-1.66 0-3 1.34-3 3s1.34 3 3 3c.8 0 1.5-.28 2.04-.74l7.12 4.16c-.06.2-.1.41-.1.62 0 1.66 1.34 3 3 3s3-1.34 3-3-1.34-3-3-3z"></path></svg>
+                                                <span class="label">Share</span>
+                                            </button>
+                                            <button class="animated-download-btn" data-download="videos/sport-highlights.mp4">
+                                                <svg viewBox="0 0 40 40">
+                                                    <circle class="download-circle-outline" cx="20" cy="20" r="18" />
+                                                    <g class="download-main-color">
+                                                        <path class="download-arrow-line" d="M20 10 V26 M12 21 L20 29 L28 21" />
+                                                    </g>
+                                                    <g id="download-parachute-top" class="download-main-color">
+                                                        <path d="M10 20 C10 8 30 8 30 20" />
+                                                        <path d="M10 20 L20 30 L30 20" stroke-width="1" />
+                                                        <circle cx="20" cy="30" r="1.5" fill="#00f3ff" />
+                                                    </g>
+                                                </svg>
+                                                <div class="download-progress-box">
+                                                    <div class="download-complete-msg">Complete</div>
+                                                    <div class="download-bar"><div class="download-fill"></div></div>
+                                                    <div class="download-status-txt">0%</div>
+                                                </div>
+                                            </button>
+                                        </div>
+                                        <div class="comment-box" aria-hidden="true">
+                                            <div style="display:flex;gap:8px;width:100%">
+                                                <input type="text" class="comment-input" placeholder="Write a comment...">
+                                                <button class="post-btn">Post</button>
+                                            </div>
+                                            <div class="comments-list"></div>
+                                        </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="video-item">
+                        <a href="video-player.html?video=hack-tricks-intro" class="thumb-link" style="display:block;position:relative;text-decoration:none;color:inherit;">
+                            <img class="video-thumb" src="images/kase.png" alt="hack-thumb">
+                            <div class="play-btn" aria-label="Play Hack tricks video" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7-11-7z" fill="#fff"></path></svg>
+                            </div>
+                        </a>
+                        <div class="video-meta">
+                            <strong>Hack tricks Intro</strong>
+                            <div class="meta-sub">Uploader • 5 days ago • 6:10</div>
+                            <div class="video-controls">
+                                        <div class="fb-controls">
+                                            <button class="fb-btn fb-like" aria-pressed="false" data-count="89">
+                                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 21V11H5V7c0-1.1.9-2 2-2h3V2l4 4h3c.55 0 1 .45 1 1v8c0 1.1-.9 2-2 2h-6z"></path></svg>
+                                                <span class="label">Like</span>
+                                                <span class="count">89</span>
+                                            </button>
+                                            <button class="fb-btn fb-comment" data-action="toggle-comment">
+                                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 6h-2v9H7l-4 4V6c0-1.1.9-2 2-2h16c.55 0 1 .45 1 1v1z"></path></svg>
+                                                <span class="label">Comment</span>
+                                            </button>
+                                            <button class="fb-btn fb-share" data-action="share">
+                                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7a3.3 3.3 0 000-1.39l7.05-4.11A2.99 2.99 0 0018 7.91c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .22.03.43.09.63L7.04 8.74C6.5 8.28 5.8 8 5 8c-1.66 0-3 1.34-3 3s1.34 3 3 3c.8 0 1.5-.28 2.04-.74l7.12 4.16c-.06.2-.1.41-.1.62 0 1.66 1.34 3 3 3s3-1.34 3-3-1.34-3-3-3z"></path></svg>
+                                                <span class="label">Share</span>
+                                            </button>
+                                            <button class="animated-download-btn" data-download="videos/hack-intro.mp4">
+                                                <svg viewBox="0 0 40 40">
+                                                    <circle class="download-circle-outline" cx="20" cy="20" r="18" />
+                                                    <g class="download-main-color">
+                                                        <path class="download-arrow-line" d="M20 10 V26 M12 21 L20 29 L28 21" />
+                                                    </g>
+                                                    <g id="download-parachute-top" class="download-main-color">
+                                                        <path d="M10 20 C10 8 30 8 30 20" />
+                                                        <path d="M10 20 L20 30 L30 20" stroke-width="1" />
+                                                        <circle cx="20" cy="30" r="1.5" fill="#00f3ff" />
+                                                    </g>
+                                                </svg>
+                                                <div class="download-progress-box">
+                                                    <div class="download-complete-msg">Complete</div>
+                                                    <div class="download-bar"><div class="download-fill"></div></div>
+                                                    <div class="download-status-txt">0%</div>
+                                                </div>
+                                            </button>
+                                        </div>
+                                        <div class="comment-box" aria-hidden="true">
+                                            <div style="display:flex;gap:8px;width:100%">
+                                                <input type="text" class="comment-input" placeholder="Write a comment...">
+                                                <button class="post-btn">Post</button>
+                                            </div>
+                                            <div class="comments-list"></div>
+                                        </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="video-item">
+                        <a href="video-player.html?video=coding-tutorial" class="thumb-link" style="display:block;position:relative;text-decoration:none;color:inherit;">
+                            <img class="video-thumb" src="images/top3.png" alt="coding-thumb">
+                            <div class="play-btn" aria-label="Play Coding video" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14l11-7-11-7z" fill="#fff"></path></svg>
+                            </div>
+                        </a>
+                        <div class="video-meta">
+                            <strong>Coding Tutorial</strong>
+                            <div class="meta-sub">Uploader • 1 week ago • 12:05</div>
+                            <div class="video-controls">
+                                        <div class="fb-controls">
+                                            <button class="fb-btn fb-like" aria-pressed="false" data-count="204">
+                                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 21V11H5V7c0-1.1.9-2 2-2h3V2l4 4h3c.55 0 1 .45 1 1v8c0 1.1-.9 2-2 2h-6z"></path></svg>
+                                                <span class="label">Like</span>
+                                                <span class="count">204</span>
+                                            </button>
+                                            <button class="fb-btn fb-comment" data-action="toggle-comment">
+                                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 6h-2v9H7l-4 4V6c0-1.1.9-2 2-2h16c.55 0 1 .45 1 1v1z"></path></svg>
+                                                <span class="label">Comment</span>
+                                            </button>
+                                            <button class="fb-btn fb-share" data-action="share">
+                                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7a3.3 3.3 0 000-1.39l7.05-4.11A2.99 2.99 0 0018 7.91c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .22.03.43.09.63L7.04 8.74C6.5 8.28 5.8 8 5 8c-1.66 0-3 1.34-3 3s1.34 3 3 3c.8 0 1.5-.28 2.04-.74l7.12 4.16c-.06.2-.1.41-.1.62 0 1.66 1.34 3 3 3s3-1.34 3-3-1.34-3-3-3z"></path></svg>
+                                                <span class="label">Share</span>
+                                            </button>
+                                            <button class="animated-download-btn" data-download="videos/coding-tutorial.mp4">
+                                                <svg viewBox="0 0 40 40">
+                                                    <circle class="download-circle-outline" cx="20" cy="20" r="18" />
+                                                    <g class="download-main-color">
+                                                        <path class="download-arrow-line" d="M20 10 V26 M12 21 L20 29 L28 21" />
+                                                    </g>
+                                                    <g id="download-parachute-top" class="download-main-color">
+                                                        <path d="M10 20 C10 8 30 8 30 20" />
+                                                        <path d="M10 20 L20 30 L30 20" stroke-width="1" />
+                                                        <circle cx="20" cy="30" r="1.5" fill="#00f3ff" />
+                                                    </g>
+                                                </svg>
+                                                <div class="download-progress-box">
+                                                    <div class="download-complete-msg">Complete</div>
+                                                    <div class="download-bar"><div class="download-fill"></div></div>
+                                                    <div class="download-status-txt">0%</div>
+                                                </div>
+                                            </button>
+                                        </div>
+                                        <div class="comment-box" aria-hidden="true">
+                                            <div style="display:flex;gap:8px;width:100%">
+                                                <input type="text" class="comment-input" placeholder="Write a comment...">
+                                                <button class="post-btn">Post</button>
+                                            </div>
+                                            <div class="comments-list"></div>
+                                        </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+            <!-- All Videos: Sub-content area for listing all videos -->
+            <section class="all-videos" aria-label="All Videos">
+                <h3 style="margin-top:18px;">All Videos</h3>
+                <div class="video-list">
+                    <article class="list-card">
+                        <div class="thumb"><img src="photos/download.jpg" alt="thumb1"></div>
+                        <div class="meta">
+                            <strong>Sport Highlights</strong>
+                            <div class="meta-sub">Uploader • 2 days ago • 4:32</div>
+                        </div>
+                    </article>
+                    <article class="list-card">
+                        <div class="thumb"><img src="photos/no.jpg" alt="thumb2"></div>
+                        <div class="meta">
+                            <strong>Hack tricks Intro</strong>
+                            <div class="meta-sub">Uploader • 5 days ago • 6:10</div>
+                        </div>
+                    </article>
+                    <article class="list-card">
+                        <div class="thumb"><img src="photos/vv.jpg" alt="thumb3"></div>
+                        <div class="meta">
+                            <strong>Coding Tutorial</strong>
+                            <div class="meta-sub">Uploader • 1 week ago • 12:05</div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+        <div class="form-container hidden" id="authFormContainer">
+            <div class="form-card">
+                <div class="form-toggle">
+                    <button id="loginTab" class="active-tab" data-en="Login" data-rw="Kwinjira" data-fr="Connexion" data-lg="Login">Login</button>
+                    <button id="signupTab" data-en="Sign Up" data-rw="Kwiyandikisha" data-fr="S'inscrire" data-lg="Sign Up">Sign Up</button>
+                </div>
+
+                <form id="loginForm" class="auth-form" action="/" method="POST">
+                    <h3 data-en="Welcome Back!" data-rw="Ongera Ikaze!" data-fr="Bienvenue de nouveau!" data-lg="Welcome Back!">Welcome Back!</h3>
+                    
+                    <div class="input-group">
+                        <label for="loginUsername">👤 Username</label>
+                        <input type="text" id="loginUsername" name="username" required placeholder="Your registered username">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="loginPassword">🔒 Password</label>
+                        <input type="password" id="loginPassword" name="password" required placeholder="********">
+                        <small><a href="#" class="forgot-link">Forgot Password?</a></small>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="loginSubmit" data-en="Login" data-rw="Kwinjira" data-fr="Connexion" data-lg="Login">Login</button>
+                </form>
+
+                <form id="signupForm" class="auth-form hidden" action="/" method="POST">
+                    <h3 data-en="Create Your Account" data-rw="Shingira Konti" data-fr="Créez Votre Compte" data-lg="Create Your Account">Create Your Account</h3>
+                    
+                    <div class="input-group">
+                        <label for="signupUsername">👤 Username</label>
+                        <input type="text" id="signupUsername" name="username" required placeholder="Choose a unique username">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="signupEmail">📧 Email</label>
+                        <input type="email" id="signupEmail" name="email" required placeholder="name@example.com">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="signupPassword">🔒 Password</label>
+                        <input type="password" id="signupPassword" name="password" required placeholder="Minimum 8 characters">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="signupConfirmPassword">✅ Confirm Password</label>
+                        <input type="password" id="signupConfirmPassword" name="confirmPassword" required placeholder="Re-enter password">
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="signupSubmit" data-en="Sign Up" data-rw="Kwiyandikisha" data-fr="S'inscrire" data-lg="Sign Up">Sign Up</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat AI Button -->
+    <div id="chatAIContainer" class="chat-ai-btn" title="AI Chat Assistant">
+        🤖
+    </div>
+
+    <!-- Chat AI Modal -->
+    <div id="chatAIModal" class="chat-modal hidden">
+        <div class="chat-modal-content">
+            <div class="chat-header">
+                <h4>CS DREAM AI Assistant</h4>
+                <span id="closeChatModal" class="close-chat">&times;</span>
+            </div>
+            <div id="chatMessages" class="chat-messages"></div>
+            <div class="chat-input-container">
+                <input type="text" id="chatInput" placeholder="Ask me anything..." />
+                <button id="sendChatBtn">Send</button>
+            </div>
+        </div>
+    </div>
+    <a href="setting.html" class="settings-btn" title="Settings">⚙️</a>
+    <a href="https://wa.me/250795647344" class="whatsapp-btn" data-en="Chat" data-rw="Vugana" data-fr="Discussion" data-lg="Chat">💬</a>
+    <footer>
+        <p data-en="© 2025 CS DREAM. All Rights Reserved." data-rw="© 2025 CS DREAM. Uburenganzira bwose burinzwe." data-fr="© 2025 CS DREAM. Tous droits réservés." data-lg="© 2025 CS DREAM. All Rights Reserved.">© 2025 CS DREAM. All Rights Reserved.</p>
+    </footer>
+
+    <script src="auth.js"></script>
+
+    <script>
+        // ------------------------------------------------------------------
+        // --- WELCOME INTRO FUNCTIONALITY ---
+        // ------------------------------------------------------------------
+
+        const introOverlay = document.getElementById('introOverlay');
+        const introSkipBtn = document.getElementById('introSkipBtn');
+        const introSigninMessage = document.getElementById('introSigninMessage');
+        const introSignupBtn = document.querySelector('a.intro-btn');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+
+        // Flag to track if intro is closed (so scroll overlay only works on home page)
+        let introIsClosed = false;
+
+        // Function to close intro with animation
+        function closeIntro() {
+            introOverlay.classList.add('hidden');
+            introIsClosed = true; // Set flag when intro closes
+            setTimeout(() => {
+                introOverlay.style.display = 'none';
+            }, 800);
+        }
+
+        // Show loading overlay on initial page load
+        function showInitialLoadingOverlay() {
+            loadingOverlay.classList.add('show');
+            // Hide loading overlay after 5 seconds, then show intro
+            setTimeout(() => {
+                loadingOverlay.classList.remove('show');
+            }, 5000);
+        }
+
+        // Check if user is already signed in when page loads
+        function checkSignedInStatus() {
+            // Check if user session exists in localStorage (set by auth.js)
+            const session = readSession();
+            
+            if (session) {
+                // User is signed in, show the message and hide buttons
+                introSignupBtn.style.display = 'none';
+                introSkipBtn.style.display = 'none';
+                introSigninMessage.classList.add('show');
+                return true;
+            }
+            return false;
+        }
+
+        // Show loading overlay first on page load
+        showInitialLoadingOverlay();
+
+        // Check signed-in status on page load
+        const isSignedIn = checkSignedInStatus();
+
+        // Event listener for skip button - closes immediately and stays on home page
+        introSkipBtn.addEventListener('click', closeIntro);
+
+        // Event listener for continue button - shows loading screen for 5 seconds, then closes intro
+        introSigninMessage.addEventListener('click', () => {
+            // First close the intro
+            closeIntro();
+            // Then show the loading overlay
+            loadingOverlay.classList.add('show');
+            // Hide loading overlay after 5 seconds (5000 milliseconds)
+            setTimeout(() => {
+                loadingOverlay.classList.remove('show');
+            }, 5000);
+        });
+
+        // Auto-close intro after 12 seconds if user doesn't interact (only if not signed in)
+        let introTimeout = setTimeout(() => {
+            if (!isSignedIn) {
+                closeIntro();
+            }
+        }, 12000);
+
+        // Allow ESC key to close intro
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !introOverlay.classList.contains('hidden')) {
+                clearTimeout(introTimeout);
+                closeIntro();
+            }
+        });
+
+        // ------------------------------------------------------------------
+        // --- JAVASCRIPT LOGIC ---
+        // ------------------------------------------------------------------
+
+        // Global variable to store the last successfully signed-up user credentials
+        let userCredentials = {
+            username: null, // Storing username
+            email: null,
+            password: null,
+            // Default profile picture URL with the first letter 'U' for User
+            profilePicture: "https://via.placeholder.com/30/00ffff/000000?text=U" 
+        };
+        let isLoggedIn = false;
+
+        // --- DOM ELEMENTS ---
+        const mainContainer = document.getElementById('mainContainer');
+        const authFormContainer = document.getElementById('authFormContainer');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const loginTab = document.getElementById('loginTab');
+        const signupTab = document.getElementById('signupTab');
+
+        const authLinks = document.getElementById('authLinks');
+        const userWidget = document.getElementById('userWidget');
+        const navUsername = document.getElementById('navUsername');
+        const navProfilePic = document.getElementById('navProfilePic');
+        
+        const sidebarProfile = document.getElementById('sidebarProfile');
+        const sidebarUsername = document.getElementById('sidebarUsername');
+        const sidebarProfilePic = document.getElementById('sidebarProfilePic');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const photoUpload = document.getElementById('photoUpload');
+        const homeNav = document.getElementById('homeNav');
+
+        // --- UTILITY FUNCTIONS ---
+        function toggleForms(activeForm, inactiveForm, activeTab, inactiveTab) {
+            activeForm.classList.remove('hidden');
+            inactiveForm.classList.add('hidden');
+            activeTab.classList.add('active-tab');
+            inactiveTab.classList.remove('active-tab');
+        }
+
+        function showAuthForm(formToShow) {
+            // Hide main content and show form container
+            mainContainer.classList.add('form-active');
+            authFormContainer.classList.remove('hidden');
+            
+            if (formToShow === 'login') {
+                toggleForms(loginForm, signupForm, loginTab, signupTab);
+            } else if (formToShow === 'signup') {
+                toggleForms(signupForm, loginForm, signupTab, loginTab);
+            }
+        }
+        
+        function hideAuthForm() {
+            // Show main content and hide form container
+            mainContainer.classList.remove('form-active');
+            authFormContainer.classList.add('hidden');
+        }
+
+        function updateAuthState(loggedIn, username) {
+            isLoggedIn = loggedIn;
+            if (loggedIn) {
+                // SHOW authenticated UI
+                if(authLinks) authLinks.classList.add('hidden');
+                if(userWidget) {
+                    userWidget.classList.remove('hidden');
+                    userWidget.style.display = 'flex';
+                }
+                
+                // Update widget data
+                if(navUsername) navUsername.textContent = username;
+                if(navProfilePic) navProfilePic.src = userCredentials.profilePicture;
+
+                // Show sidebar profile and update data
+                if(sidebarProfile) {
+                    sidebarProfile.classList.remove('hidden');
+                    if(sidebarUsername) sidebarUsername.textContent = username;
+                    // Use the stored pic, or generate a large default one if it's the initial (30px) version
+                    let sidebarPicUrl = userCredentials.profilePicture;
+                    if (sidebarPicUrl.includes('/30/')) {
+                        // Replace the size parameter in the URL for the larger sidebar display
+                        sidebarPicUrl = sidebarPicUrl.replace('/30/', '/100/'); 
+                    }
+                    if(sidebarProfilePic) sidebarProfilePic.src = sidebarPicUrl;
+                }
+                
+            } else {
+                // SHOW unauthenticated UI
+                if(authLinks) authLinks.classList.remove('hidden');
+                if(userWidget) {
+                    userWidget.classList.add('hidden');
+                    userWidget.style.display = 'none';
+                }
+                
+                // Hide sidebar profile
+                if(sidebarProfile) sidebarProfile.classList.add('hidden');
+            }
+        }
+
+        // --- EVENT LISTENERS FOR UI INTERACTION ---
+
+        // Hamburger/Sidebar
+        (function setupSidebarToggles(){
+            const sidebarMenuEl = document.getElementById('sidebarMenu');
+            const hamburgerBtnEl = document.getElementById('hamburgerBtn');
+            const closeBtnEl = document.getElementById('closeBtn');
+            if(!sidebarMenuEl) return;
+            if(hamburgerBtnEl) {
+                hamburgerBtnEl.addEventListener('click', ()=>{
+                    sidebarMenuEl.classList.add('active');
+                    sidebarMenuEl.setAttribute('aria-hidden','false');
+                });
+            }
+            if(closeBtnEl) {
+                closeBtnEl.addEventListener('click', ()=>{
+                    sidebarMenuEl.classList.remove('active');
+                    sidebarMenuEl.setAttribute('aria-hidden','true');
+                });
+            }
+        })();
+
+            // --- Simple handlers for the lower-section video controls ---
+            document.addEventListener('DOMContentLoaded', function(){
+                document.querySelectorAll('.like-btn').forEach(btn=>{
+                    btn.addEventListener('click', function(e){
+                        const countEl = this.querySelector('.count');
+                        let count = parseInt(countEl.textContent || this.dataset.count || '0', 10);
+                        count += 1;
+                        countEl.textContent = count;
+                        this.dataset.count = count;
+                    });
+                });
+
+                document.querySelectorAll('.share-btn').forEach(btn=>{
+                    btn.addEventListener('click', function(){
+                        const title = this.closest('.video-meta').querySelector('strong')?.textContent || 'Video';
+                        if (navigator.share) {
+                            navigator.share({ title, text: 'Check out this video: ' + title });
+                        } else {
+                            alert('Share this link: ' + window.location.href);
+                        }
+                    });
+                });
+
+                document.querySelectorAll('.comment-btn').forEach(btn=>{
+                    btn.addEventListener('click', function(){
+                        const title = this.closest('.video-meta').querySelector('strong')?.textContent || 'Video';
+                        const comment = prompt('Leave a comment for "' + title + '"');
+                        if (comment) alert('Comment submitted: ' + comment);
+                    });
+                });
+            });
+
+        //  Mode
+        document.getElementById('ModeToggle').addEventListener('change',()=>document.body.classList.toggle('-mode'));
+
+        // Language Selection
+        document.getElementById('languageSelect').addEventListener('change', function() {
+            const lang = this.value;
+            document.querySelectorAll('[data-en]').forEach(el => {
+                const dataAttribute = el.getAttribute(`data-${lang}`);
+                if (el.tagName === 'INPUT' && dataAttribute) {
+                    el.placeholder = dataAttribute;
+                } else if (dataAttribute) {
+                    el.textContent = dataAttribute;
+                }
+            });
+        });
+
+        // Home Navigation: Ensures we return to the main content view if coming from a form
+        homeNav.addEventListener('click', (e) => {
+            if (mainContainer.classList.contains('form-active')) {
+                e.preventDefault();
+                hideAuthForm();
+            }
+        });
+
+        // Sidebar Submenu Toggles
+        document.querySelectorAll('.sidebar-toggle').forEach(toggle=>{
+            toggle.addEventListener('click',(e)=>{
+                e.preventDefault();
+                const submenu=toggle.nextElementSibling;
+                submenu.style.display=(submenu.style.display==='flex')?'none':'flex';
+            });
+        });
+
+        // --- SEARCH LOGIC (Main & Sidebar) ---
+        function filterVideos(searchTerm) {
+            // This function filters the video cards based on the data-title attribute
+            document.querySelectorAll('.video-card').forEach(card => {
+                const title = card.getAttribute('data-title').toLowerCase();
+                card.style.display = title.includes(searchTerm) ? 'block' : 'none';
+            });
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            filterVideos(e.target.value.toLowerCase());
+        });
+
+        document.getElementById('sidebarSearch').addEventListener('input', function() {
+            const val = this.value.toLowerCase();
+            // Simple search for sidebar links
+            document.querySelectorAll('.sidebar-submenu a, .sidebar-menu > a:not(.close-btn)').forEach(item => {
+                item.style.display = item.textContent.toLowerCase().includes(val) ? 'block' : 'none';
+            });
+            // Also apply search to main content
+            filterVideos(val);
+        });
+
+        // --- AUTHENTICATION FLOW & VALIDATION LOGIC ---
+
+        // Note: Top nav "Login" and "Sign Up" now link to separate pages
+        // (`login.html` and `signup.html`). In-page form toggling remains
+        // available for the embedded auth widget, but the nav links perform
+        // a normal navigation so users go to dedicated pages.
+
+        // 2. Tab switching
+        loginTab.addEventListener('click', () => {
+            toggleForms(loginForm, signupForm, loginTab, signupTab);
+        });
+
+        signupTab.addEventListener('click', () => {
+            toggleForms(signupForm, loginForm, signupTab, loginTab);
+        });
+
+        // 3. Sign Up (Stores credentials)
+        // 3. Sign Up (Stores credentials using auth.js)
+        signupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('signupUsername').value.trim();
+            const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+
+            if (!username) {
+                alert('❌ Sign Up Failed: Username is required!');
+                return;
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                alert('❌ Sign Up Failed: Invalid email!');
+                return;
+            }
+
+            if (password.length < 8) {
+                 alert('❌ Sign Up Failed: Password must be at least 8 characters long.');
+                 return;
+            }
+
+            if (password !== confirmPassword) {
+                alert('❌ Sign Up Failed: Passwords do not match!');
+                return;
+            }
+
+            // Check if username/email already exists
+            const users = readUsers();
+            if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+                alert('❌ Sign Up Failed: Username already taken!');
+                return;
+            }
+            if (users.some(u => u.email === email)) {
+                alert('❌ Sign Up Failed: Email already used!');
+                return;
+            }
+
+            // Hash password and save user
+            const hashed = await hashPassword(password);
+            const newUser = { 
+                id: Date.now(), 
+                username, 
+                fullname: username, 
+                email, 
+                password: hashed,
+                created_at: new Date().toISOString()
+            };
+            users.push(newUser);
+            saveUsers(users);
+
+            // Display success message
+            alert(`✅ Sign Up Successful for user: ${username}! You can now log in.`);
+            
+            // Clear the signup form fields
+            signupForm.reset(); 
+            
+            // REDIRECTION: Sign Up -> Login
+            showAuthForm('login');
+            
+            // Pre-fill login username for convenience
+            document.getElementById('loginUsername').value = username;
+        });
+
+        // 4. Login Attempt (Validation Logic)
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const loginUsername = document.getElementById('loginUsername').value.trim().toLowerCase();
+            const loginPassword = document.getElementById('loginPassword').value;
+
+            if (!loginUsername || !loginPassword) {
+                alert('⚠️ Error: Please fill in all fields.');
+                return;
+            }
+
+            // Use auth.js system to find user
+            const users = readUsers();
+            const user = users.find(u => u.username.toLowerCase() === loginUsername || u.email === loginUsername);
+            
+            if (!user) {
+                alert('⚠️ Error: No account found. Please Sign Up first.');
+                return;
+            }
+
+            // Hash and verify password
+            const hashed = await hashPassword(loginPassword);
+            if (hashed === user.password) {
+                // Success Case
+                alert(`✅ Login Successful! Welcome back, ${user.username}.`);
+                
+                // Save session using auth.js
+                saveSession({ userId: user.id, username: user.username });
+                
+                // Update the UI state
+                userCredentials.username = user.username;
+                userCredentials.profilePicture = profilePicFor(user.username);
+                updateAuthState(true, user.username);
+                
+                // Clear the login form fields
+                loginForm.reset(); 
+                
+                // REDIRECTION: Login -> Home
+                hideAuthForm();
+            } else {
+                // Failure Case 
+                alert('❌ Invalid username or password. Please try again.');
+            }
+        });
+        
+        // 6. Profile Photo Upload Simulation
+        uploadBtn.addEventListener('click', () => {
+            // Check if the user is actually logged in before allowing upload
+            if (!isLoggedIn) {
+                alert('⚠️ Please log in to upload a profile photo.');
+                return;
+            }
+            photoUpload.click(); // Trigger the hidden file input
+        });
+
+        photoUpload.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const newPicUrl = e.target.result;
+                    
+                    // Update the global state
+                    userCredentials.profilePicture = newPicUrl;
+                    
+                    // Update the profile picture source in the widget and sidebar
+                    navProfilePic.src = newPicUrl;
+                    sidebarProfilePic.src = newPicUrl;
+                    
+                    alert('✅ Profile picture uploaded successfully!');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+            // Header profile menu toggle and logout handling
+            const userWidgetEl = document.getElementById('userWidget');
+            const userMenu = document.getElementById('userMenu');
+            const navLogout = document.getElementById('navLogout');
+
+            function closeUserMenu(){
+                if(!userMenu) return;
+                userMenu.classList.remove('visible');
+                userMenu.setAttribute('aria-hidden','true');
+                if(userWidgetEl) userWidgetEl.setAttribute('aria-expanded','false');
+                // reset any inline positioning applied when opened
+                userMenu.style.position = '';
+                userMenu.style.top = '';
+                userMenu.style.left = '';
+                userMenu.style.right = '';
+                userMenu.style.zIndex = '';
+            }
+
+            function openUserMenu(){
+                if(!userMenu || !userWidgetEl) return;
+                // Make the menu fixed so it escapes any stacking / overflow context
+                userMenu.style.position = 'fixed';
+                userMenu.style.zIndex = '100000';
+                userMenu.classList.add('visible');
+                userMenu.setAttribute('aria-hidden','false');
+                userWidgetEl.setAttribute('aria-expanded','true');
+
+                // Position the menu under the avatar using viewport coordinates
+                const rect = userWidgetEl.getBoundingClientRect();
+                // ensure the menu has been rendered so we can measure its width
+                const menuRect = userMenu.getBoundingClientRect();
+                const top = Math.round(rect.bottom + 8);
+                let left = Math.round(rect.right - menuRect.width);
+                if (left < 8) left = 8; // don't overflow the left edge
+                userMenu.style.top = top + 'px';
+                userMenu.style.left = left + 'px';
+                userMenu.style.right = 'auto';
+            }
+
+            // Toggle when clicking the header widget
+            userWidgetEl && userWidgetEl.addEventListener('click', (e)=>{
+                e.stopPropagation();
+                if(userMenu.classList.contains('visible')) closeUserMenu(); else openUserMenu();
+            });
+
+            // Close the menu when clicking outside
+            document.addEventListener('click', (e)=>{ if(userMenu && !userMenu.contains(e.target)) closeUserMenu(); });
+
+            // Logout from the header menu
+            navLogout && navLogout.addEventListener('click', (e)=>{
+                e.preventDefault();
+                try{ clearSession(); }catch(err){}
+                // Reset intro flag so intro appears again on next login
+                introIsClosed = false;
+                // revert UI
+                updateAuthState(false, null);
+                closeUserMenu();
+                alert('Logged out successfully.');
+            });
+        
+
+        // Initialize the state when the page loads (use persisted session if present)
+        (function initAuthFromSession(){
+            const session = readSession();
+            if(session && session.username){
+                // populate profile image and username
+                userCredentials.profilePicture = profilePicFor(session.username);
+                updateAuthState(true, session.username);
+            } else {
+                updateAuthState(false, null);
+            }
+        })();
+
+        // --- CHAT AI FUNCTIONALITY ---
+        const chatAIContainer = document.getElementById('chatAIContainer');
+        const chatAIModal = document.getElementById('chatAIModal');
+        const closeChatModal = document.getElementById('closeChatModal');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendChatBtn = document.getElementById('sendChatBtn');
+
+        // Toggle chat modal
+        chatAIContainer.addEventListener('click', () => {
+            chatAIModal.classList.toggle('hidden');
+        });
+
+        closeChatModal.addEventListener('click', () => {
+            chatAIModal.classList.add('hidden');
+        });
+
+        // Send message function
+        async function sendMessage(message) {
+            if (!message.trim()) return;
+
+            // Disable loading overlay temporarily while chatting
+            let previousLoadingState = isLoadingOverlayActive;
+            isLoadingOverlayActive = true;
+
+            // Add user message
+            addMessage(message, 'user');
+
+            try {
+                const response = await fetch('http://localhost:5000/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ message: message })
+                });
+
+                const data = await response.json();
+
+                if (data.error) {
+                    addMessage('Sorry, there was an error: ' + data.error, 'bot');
+                } else {
+                    addMessage(data.answer, 'bot');
+
+                    // Show next options if available
+                    if (data.next_options && data.next_options.length > 0) {
+                        setTimeout(() => {
+                            addMessage('Suggested questions: ' + data.next_options.join(', '), 'bot');
+                        }, 500);
+                    }
+                }
+            } catch (error) {
+                addMessage('Unable to connect to AI assistant. Please make sure the ChatAI.py server is running.', 'bot');
+            } finally {
+                // Restore loading overlay state after chat is complete
+                isLoadingOverlayActive = previousLoadingState;
+            }
+        }
+
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${sender}`;
+            messageDiv.textContent = text;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Event listeners
+        sendChatBtn.addEventListener('click', () => {
+            const message = chatInput.value;
+            chatInput.value = '';
+            sendMessage(message);
+        });
+
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const message = chatInput.value;
+                chatInput.value = '';
+                sendMessage(message);
+            }
+        });
+
+        // Initial greeting
+        setTimeout(() => {
+            if (chatMessages.children.length === 0) {
+                addMessage('Hello! I\'m the CS DREAM AI Assistant. How can I help you today?', 'bot');
+            }
+        }, 1000);
+
+        // ------------------------------------------------------------------
+        // --- SCROLL EVENT LISTENER FOR LOADING OVERLAY ---
+        // ------------------------------------------------------------------
+        let scrollLoadingTimeout = null;
+        let isLoadingOverlayActive = false;
+
+        // Only allow scroll-triggered loading overlay when the page was loaded via a browser "reload" action.
+        // This prevents the overlay from appearing during normal scrolling; it will only be active
+        // if the navigation type is 'reload'.
+        let allowScrollLoading = false;
+        try {
+            const navEntries = (performance.getEntriesByType && performance.getEntriesByType('navigation')) || [];
+            const navType = (navEntries[0] && navEntries[0].type) || (performance.navigation && performance.navigation.type === 1 ? 'reload' : 'navigate');
+            allowScrollLoading = navType === 'reload';
+        } catch (e) {
+            allowScrollLoading = false;
+        }
+
+        document.addEventListener('scroll', () => {
+            // Check if chat modal is open - if it is, don't show loading overlay
+            const chatModal = document.getElementById('chatAIModal');
+            const isChatModalOpen = chatModal && !chatModal.classList.contains('hidden');
+            
+            // Only trigger if:
+            // 1. User is logged in
+            // 2. Intro is closed
+            // 3. Not currently showing loading overlay
+            // 4. Chat modal is NOT open
+            const session = readSession();
+            if (session && introIsClosed && !isLoadingOverlayActive && !isChatModalOpen && allowScrollLoading) {
+                // Clear any existing timeout to debounce
+                if (scrollLoadingTimeout) {
+                    clearTimeout(scrollLoadingTimeout);
+                }
+
+                // Set a flag to prevent multiple triggers
+                isLoadingOverlayActive = true;
+
+                const loadingOverlay = document.getElementById('loadingOverlay');
+                // Show the loading overlay
+                loadingOverlay.classList.add('show');
+
+                // Hide loading overlay after 5 seconds
+                scrollLoadingTimeout = setTimeout(() => {
+                    loadingOverlay.classList.remove('show');
+                    isLoadingOverlayActive = false;
+                }, 5000);
+            }
+        });
+
+        // ------------------------------------------------------------------ 
+        // --- ANIMATED DOWNLOAD BUTTON FUNCTIONALITY ---
+        // ------------------------------------------------------------------
+        document.querySelectorAll('.animated-download-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                if(this.classList.contains('downloading')) return;
+
+                this.classList.add('downloading');
+                
+                const progressBox = this.querySelector('.download-progress-box');
+                const fill = this.querySelector('.download-fill');
+                const stat = this.querySelector('.download-status-txt');
+                const msg = this.querySelector('.download-complete-msg');
+                
+                progressBox.classList.add('visible');
+                
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += Math.random() * 30;
+                    if(progress > 100) progress = 100;
+                    
+                    fill.style.width = progress + '%';
+                    stat.innerText = Math.floor(progress) + '%';
+
+                    if (progress >= 100) {
+                        clearInterval(interval);
+                        finishDownload(this, fill, stat, msg);
+                    }
+                }, 100);
+                
+                // Simulate actual download start after animation
+                setTimeout(() => {
+                    const downloadUrl = this.getAttribute('data-download');
+                    const a = document.createElement('a');
+                    a.href = downloadUrl;
+                    a.download = downloadUrl.split('/').pop();
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                }, 1500);
+            });
+        });
+
+        function finishDownload(btn, fill, stat, msg) {
+            btn.classList.remove('downloading');
+            btn.classList.add('finished');
+            
+            const parachute = btn.querySelector('#download-parachute-top');
+            const arrow = btn.querySelector('.download-arrow-line');
+            
+            parachute.style.display = 'none';
+            arrow.setAttribute('d', 'M12 18 L18 24 L28 14');
+            arrow.style.opacity = '1';
+            
+            msg.style.display = 'block';
+            stat.style.color = '#00ff88';
+        }
+
+        // ------------------------------------------------------------------
+        // --- COMMENT SYSTEM FUNCTIONALITY ---
+        // ------------------------------------------------------------------
+        document.addEventListener('DOMContentLoaded', () => {
+            // Store comments per video item
+            const videoComments = new Map();
+
+            // Get all comment buttons and comment boxes
+            const commentButtons = document.querySelectorAll('.fb-btn.fb-comment');
+            
+            commentButtons.forEach((btn, index) => {
+                // Initialize comments array for each video
+                videoComments.set(index, []);
+                
+                // Get the parent article/video-item
+                const videoItem = btn.closest('.video-item');
+                if (!videoItem) return;
+                
+                // Find the comment box and buttons within this video item
+                const commentBox = videoItem.querySelector('.comment-box');
+                const commentsList = videoItem.querySelector('.comments-list');
+                const postBtn = videoItem.querySelector('.comment-box .post-btn');
+                const commentInput = videoItem.querySelector('.comment-box .comment-input');
+                
+                if (!commentBox || !postBtn || !commentInput || !commentsList) return;
+                
+                // Update button to show it's clickable and display comment count
+                btn.style.cursor = 'pointer';
+                
+                // Toggle comment box on button click
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    commentBox.classList.toggle('active');
+                    commentInput.focus();
+                });
+                
+                // Handle post button click
+                postBtn.addEventListener('click', () => {
+                    const commentText = commentInput.value.trim();
+                    
+                    if (!commentText) {
+                        alert('Please write a comment before posting.');
+                        return;
+                    }
+                    
+                    // Create comment element
+                    const commentItem = document.createElement('div');
+                    commentItem.className = 'comment-item';
+                    
+                    // Get username from session or use "Guest"
+                    let username = 'Guest';
+                    try {
+                        const session = JSON.parse(localStorage.getItem('userSession') || '{}');
+                        if (session.username) {
+                            username = session.username;
+                        }
+                    } catch (e) {}
+                    
+                    // Add timestamp
+                    const now = new Date();
+                    const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                    
+                    commentItem.innerHTML = `<strong>${username}</strong> <span style="color:#999; font-size:12px;">${timeStr}</span><br/>${commentText}`;
+                    
+                    // Add comment to list
+                    commentsList.appendChild(commentItem);
+                    
+                    // Update comments array
+                    videoComments.set(index, [...(videoComments.get(index) || []), commentText]);
+                    
+                    // Update comment count on button
+                    updateCommentCount(btn, videoComments.get(index).length);
+                    
+                    // Clear input
+                    commentInput.value = '';
+                    
+                    // Keep comment box open for more comments
+                    commentInput.focus();
+                });
+                
+                // Handle Enter key in comment input
+                commentInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        postBtn.click();
+                    }
+                });
+                
+                // Initialize comment count display
+                updateCommentCount(btn, 0);
+            });
+            
+            // Function to update comment count on button
+            function updateCommentCount(btn, count) {
+                let countSpan = btn.querySelector('.count');
+                if (!countSpan) {
+                    countSpan = document.createElement('span');
+                    countSpan.className = 'count';
+                    btn.appendChild(countSpan);
+                }
+                countSpan.textContent = count;
+            }
+        });
+    </script>
+<script src="clock.js" defer></script>
+</body>
+</html>

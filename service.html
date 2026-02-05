@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Services — Kevin Website</title>
+	<link rel="stylesheet" href="styles.css">
+	<link rel="manifest" href="manifest.json">
+	<meta name="theme-color" content="#0ea5a4">
+
+	<style>
+/* Service page enhancements */
+.services-hero{background:linear-gradient(135deg,#7c3aed 0%,#06b6d4 100%);color:#fff;padding:56px 20px;border-radius:12px;box-shadow:0 12px 40px rgba(2,6,23,0.45);margin-bottom:28px}
+.services-hero .inner{max-width:1100px;margin:0 auto;display:flex;gap:28px;align-items:center}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.feature{background:#fff;padding:20px;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.06);transition:transform .28s,box-shadow .28s}
+.feature:hover{transform:translateY(-8px);box-shadow:0 24px 40px rgba(2,6,23,0.09)}
+.feature h4{margin:0 0 8px}
+.pricing{display:flex;gap:18px;margin-top:24px}
+.price-card{flex:1;background:linear-gradient(180deg,#fff,#f8fafc);padding:20px;border-radius:12px;border:1px solid #eef2ff}
+.testimonial{background:#fff;padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.06)}
+@media (max-width:1000px){.features-grid{grid-template-columns:repeat(2,1fr)}.pricing{flex-direction:column}}
+	</style>
+	<meta name="description" content="Services provided by Kevin Website">
+</head>
+<body>
+	<header class="header">
+		<div class="container nav">
+			<a class="brand" href="home.html"><span class="logo" aria-hidden="true"></span>Kevin</a>
+			<nav class="nav-links" aria-label="Main Navigation">
+				<a href="home.html" data-en="Home" data-rw="Ahabanza" data-fr="Accueil" data-lg="Oludda">Home</a>
+				<a href="about.html" data-en="About" data-rw="Ibyerekeye" data-fr="À propos" data-lg="About">About</a>
+				<a href="coding.html" data-en="Coding" data-rw="Kwandika" data-fr="Codage" data-lg="Coding">Coding</a>
+				<a href="service.html" data-en="Services" data-rw="Serivisi" data-fr="Services" data-lg="Services">Services</a>
+				<a href="news-section.html" data-en="News" data-rw="Amakuru" data-fr="Actualités" data-lg="Amakuru">News</a>
+				<a href="contact.html" data-en="Contact" data-rw="Hamagara" data-fr="Contact" data-lg="Contact">Contact</a>
+			</nav>
+			<div style="display:flex;gap:10px;align-items:center;">
+				<select id="languageSelect" style="padding:6px 10px;border-radius:4px;border:1px solid #ddd;cursor:pointer;">
+					<option value="en">English</option>
+					<option value="rw">Kinyarwanda</option>
+					<option value="fr">French</option>
+					<option value="lg">Luganda</option>
+				</select>
+				<a class="btn" href="register.html" data-en="Get started" data-rw="Tandika" data-fr="Commencer" data-lg="Tandika">Get started</a>
+			</div>
+		</div>
+	</header>
+
+	<main class="container">
+		<section style="padding:12px 0">
+			<div class="services-hero">
+				<div class="inner">
+					<div style="flex:1">
+						<h1>Professional Services — Build, Optimize, Grow</h1>
+						<p>Modern web development, performance tuning, and training designed to elevate your project.</p>
+						<p style="margin-top:12px"><a class="cta" href="contact.html">Request a proposal</a></p>
+					</div>
+					<div style="width:320px;text-align:right;color:rgba(255,255,255,0.95)">
+						<strong style="display:block;font-size:14px">Trusted by creators & startups</strong>
+						<p style="margin-top:8px;opacity:0.95">Production-ready code, guided onboarding, and continuous support.</p>
+					</div>
+				</div>
+			</div>
+
+			<section>
+				<h2>What we offer</h2>
+				<div class="features-grid">
+					<div class="feature">
+						<h4>Custom Web Apps</h4>
+						<p>Robust single-page apps and server-rendered sites using modern toolchains.</p>
+					</div>
+					<div class="feature">
+						<h4>UI/UX & Branding</h4>
+						<p>Design systems, prototypes, and polished interfaces that convert.</p>
+					</div>
+					<div class="feature">
+						<h4>Performance & SEO</h4>
+						<p>Optimizations to reduce load times, improve Core Web Vitals and visibility.</p>
+					</div>
+				</div>
+
+				<div class="pricing">
+					<div class="price-card">
+						<h3>Starter</h3>
+						<p class="small muted">Good for portfolios and small projects</p>
+						<ul>
+							<li>Landing page</li>
+							<li>Basic SEO</li>
+							<li>Email support</li>
+						</ul>
+					</div>
+					<div class="price-card">
+						<h3>Business</h3>
+						<p class="small muted">For growing products and teams</p>
+						<ul>
+							<li>Custom app</li>
+							<li>Analytics & SEO</li>
+							<li>2 months support</li>
+						</ul>
+					</div>
+					<div class="price-card">
+						<h3>Enterprise</h3>
+						<p class="small muted">SLA, security and integrations</p>
+						<ul>
+							<li>Dedicated team</li>
+							<li>Performance SLA</li>
+							<li>On-site workshops</li>
+						</ul>
+					</div>
+				</div>
+
+				<div style="margin-top:20px;display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start">
+					<div>
+						<h3>Why choose us</h3>
+						<p>We combine pragmatic engineering with user-centered design — delivering code that is maintainable and delightful.</p>
+					</div>
+					<div>
+						<div class="testimonial">
+							<strong>“Great team — shipped faster than expected.”</strong>
+							<p style="margin-top:8px" class="small muted">— Product lead, Startup</p>
+						</div>
+					</div>
+				</div>
+			</section>
+		</section>
+	</main>
+
+	<footer class="container footer">
+		<div class="card center small">
+			<p>&copy; <span id="year"></span> CS-DREAM Production</p>
+		</div>
+	</footer>
+
+	<script src="translations.js"></script>
+	<script>
+		initializeLanguageSystem();
+		document.getElementById('year').textContent = new Date().getFullYear();
+	</script>
+<script src="clock.js" defer></script>
+</body>
+</html>
+
